@@ -135,6 +135,18 @@ ROUTES.push({
   sitemap: false,
 })
 
+// Team check-in. Same treatment as /nextsteps: prerendered so a refresh
+// resolves, noindex, and left out of the sitemap. No analytics on this page.
+// The token lives in the query string and must not be sent to a third party.
+ROUTES.push({
+  path: '/eod',
+  title: 'End of day | Iconic Events',
+  description: 'End of day check-in.',
+  image: '/og/default.jpg',
+  sitemap: false,
+  analytics: false,
+})
+
 
 const template = fs.readFileSync('dist/index.html', 'utf-8')
 
@@ -154,6 +166,14 @@ const escape = (value) =>
 // old one; a new hash makes them fetch it again.
 const cardVersion = (rel) =>
   createHash('sha1').update(fs.readFileSync(`public${rel}`)).digest('hex').slice(0, 8)
+
+// The check-in link carries a personal token. Analytics on that page would
+// receive the token in the page URL, so the tag manager is left out.
+function withoutAnalytics(html) {
+  return html
+    .replace(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->\s*/, '')
+    .replace(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->\s*/, '')
+}
 
 function socialTags(route) {
   const url = `${SITE}${route.path}`
@@ -182,7 +202,8 @@ function socialTags(route) {
 for (const route of ROUTES) {
   // A split page's code has to be loaded before it can render to a string.
   await preloadRoute(route.path)
-  const html = template
+  const pageTemplate = route.analytics === false ? withoutAnalytics(template) : template
+  const html = pageTemplate
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(route.title)}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,
@@ -196,7 +217,7 @@ for (const route of ROUTES) {
         route.sitemap === false
           ? '  <meta name="robots" content="noindex, nofollow" />\n'
           : '  <meta name="robots" content="index, follow" />\n'
-      }  </head>`
+      }${route.analytics === false ? '  <meta name="referrer" content="no-referrer" />\n' : ''}  </head>`
     )
     .replace('<div id="root"></div>', `<div id="root">${render(route.path)}</div>`)
 

@@ -3,4 +3,6 @@ Allow: /
 Disallow: /nextsteps
 Disallow: /partners
 Disallow: /signature
+Disallow: /eod
+Disallow: /api/
 Sitemap: https://www.iconic.events/sitemap.xml
