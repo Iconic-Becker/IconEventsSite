@@ -115,6 +115,19 @@ export default function Method() {
     backgroundSize: "440px auto",
     backgroundRepeat: "repeat",
   }
+  // Arrow keys, Home and End move between the phase tabs (WAI-ARIA tabs pattern).
+  const onTabKeyDown = (e) => {
+    const last = METHOD.phases.length - 1
+    let next = null
+    if (e.key === "ArrowRight") next = active === last ? 0 : active + 1
+    else if (e.key === "ArrowLeft") next = active === 0 ? last : active - 1
+    else if (e.key === "Home") next = 0
+    else if (e.key === "End") next = last
+    if (next === null) return
+    e.preventDefault()
+    setActive(next)
+    document.getElementById(`method-tab-${METHOD.phases[next].id}`)?.focus()
+  }
   const onMove = (e) => {
     const el = secRef.current
     if (!el) return
@@ -139,12 +152,23 @@ export default function Method() {
             <div
               className={`${tabsPinned ? "fixed inset-x-0 top-11 z-40 border-y border-bone/12 bg-onyx/95 px-5 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur" : ""}`}
             >
-              <div className="mx-auto grid max-w-6xl grid-cols-5 border-b border-bone/12">
+              <div
+                role="tablist"
+                aria-label="The five phases of the Iconic Standard"
+                onKeyDown={onTabKeyDown}
+                className="mx-auto grid max-w-6xl grid-cols-5 border-b border-bone/12"
+              >
             {METHOD.phases.map((p, i) => {
               const on = active === i
               return (
                 <button
                   key={p.id}
+                  type="button"
+                  role="tab"
+                  id={`method-tab-${p.id}`}
+                  aria-selected={on}
+                  aria-controls={`method-panel-${p.id}`}
+                  tabIndex={on ? 0 : -1}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => setActive(i)}
                   className={`-mb-px flex min-h-12 items-center justify-center gap-2 border-b-2 px-2 py-3 transition-colors sm:gap-3 sm:px-5 sm:py-4 ${on ? "border-brass text-bone" : "border-transparent text-bone/50 hover:text-bone"}`}
@@ -193,13 +217,27 @@ export default function Method() {
             <DriftParticles />
             <div className="relative z-10 grid gap-8 p-8 sm:p-10 md:grid-cols-[auto_1fr] md:items-start">
               <div className="font-serif text-[7rem] font-bold leading-none text-brass/30">{cur.num}</div>
+              {/* All five phases are in the markup so the prerendered HTML carries
+                  the full copy. Only the active one is shown; the rest use the
+                  hidden attribute. The per-phase image and effects above stay
+                  tied to the active phase, so no extra images are requested. */}
               <div>
-                <span className="font-sans text-xs uppercase tracking-[0.18em] text-brass">
-                  Phase {cur.num} of V
-                </span>
-                <h3 className="mt-3 font-serif text-3xl font-semibold text-bone sm:text-4xl">{t(cur.name)}</h3>
-                <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-bone/85">{t(cur.body)}</p>
-                <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-bone/75">{t(cur.detail)}</p>
+                {METHOD.phases.map((p, i) => (
+                  <div
+                    key={p.id}
+                    role="tabpanel"
+                    id={`method-panel-${p.id}`}
+                    aria-labelledby={`method-tab-${p.id}`}
+                    hidden={active !== i}
+                  >
+                    <span className="font-sans text-xs uppercase tracking-[0.18em] text-brass">
+                      Phase {p.num} of V
+                    </span>
+                    <h3 className="mt-3 font-serif text-3xl font-semibold text-bone sm:text-4xl">{t(p.name)}</h3>
+                    <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-bone/85">{t(p.body)}</p>
+                    <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-bone/75">{t(p.detail)}</p>
+                  </div>
+                ))}
               </div>
             </div>
             {/* brand sigil, bottom-left */}
