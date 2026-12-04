@@ -98,23 +98,40 @@ function findCard(cards, slug) {
   return cards.find((card) => card.slug === slug)
 }
 
+// "Read the Hell Yes Live 2026 case study". Titles that already start with
+// "The" keep it once: "Read The Sales Summit case study", as in the copy doc.
+function readLabel(title) {
+  return /^the\s/i.test(title) ? `Read ${title} case study` : `Read the ${title} case study`
+}
+
+/* A built card shows a visible "Read ... case study" link. It is a stretched
+   link: the anchor's ::after covers the whole card, so the card stays fully
+   clickable while the anchor text is only the descriptive label. The card is
+   its own stacking context (isolate) and the image and gradient sit behind
+   the text (-z-10), so the anchor stays unpositioned and its ::after resolves
+   against the card. */
 function StudyCard({ card, title, meta, description }) {
-  const body = (
-    <>
+  const href = card?.href
+  return (
+    <div className={`group relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden border transition ${href ? "border-brass/30 focus-within:border-brass hover:border-brass" : "border-bone/12 bg-onyx"}`}>
       {card?.cover ? (
-        <img src={card.cover.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+        <img src={card.cover.src} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
       ) : (
-        <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "url(/images/patterns/pattern-white.webp)", backgroundSize: "300px auto" }} />
+        <div className="absolute inset-0 -z-10 opacity-[0.05]" style={{ backgroundImage: "url(/images/patterns/pattern-white.webp)", backgroundSize: "300px auto" }} />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-onyx via-onyx/55 to-transparent" />
-      <div className="relative p-5">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-onyx via-onyx/55 to-transparent" />
+      <div className="p-5">
         <h3 className="font-serif text-2xl font-semibold leading-tight">{title}</h3>
         <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-bone/60">{meta}</p>
         <p className="mt-3 font-sans text-sm leading-relaxed text-bone/80">{description}</p>
+        {href && (
+          <a href={href} className="mt-4 inline-block font-sans text-xs uppercase tracking-[0.15em] text-brass transition after:absolute after:inset-0 group-hover:text-bone">
+            {readLabel(title)}
+          </a>
+        )}
       </div>
-    </>
+    </div>
   )
-  return card?.href ? <a href={card.href} className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden border border-brass/30 transition hover:border-brass">{body}</a> : <div className="relative flex min-h-[260px] flex-col justify-end overflow-hidden border border-bone/12 bg-onyx">{body}</div>
 }
 
 export default function CaseStudiesIndex() {
@@ -149,10 +166,10 @@ export default function CaseStudiesIndex() {
       {/* The same client logos as the home page row, run as a band. The set
           is drawn twice so the loop is seamless; the copy is hidden from
           assistive tech. See PRESS in content.js before touching the files. */}
-      <section aria-label="Trusted by" className="border-y border-brass/25 py-6 sm:py-8">
-        <p className="mx-auto max-w-6xl px-5 text-center font-sans text-[10px] font-bold uppercase tracking-[0.24em] text-bone/40 sm:px-6">
+      <section aria-labelledby="trusted-by" className="border-y border-brass/25 py-6 sm:py-8">
+        <h2 id="trusted-by" className="mx-auto max-w-6xl px-5 text-center font-sans text-[10px] font-bold uppercase tracking-[0.24em] text-bone/40 sm:px-6">
           Trusted by
-        </p>
+        </h2>
         <div className="logo-band mt-4 overflow-hidden">
           <div className="logo-band-track">
             {[0, 1].map((copy) => (
