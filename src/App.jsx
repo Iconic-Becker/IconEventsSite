@@ -312,9 +312,9 @@ export default function App() {
       {/* No top rule: it sits under the creators rail, in the same dark field
           the hero fades into. */}
       <Section className="pb-12 pt-8 sm:pt-10">
-        <p className="text-center font-sans text-xs uppercase tracking-[0.25em] text-bone/40">
+        <h2 className="text-center font-sans text-xs font-normal uppercase tracking-[0.25em] text-bone/40">
           {t(PRESS.label)}
-        </p>
+        </h2>
         <div
           ref={pressRef}
           className="mx-auto mt-5 grid max-w-3xl grid-cols-2 items-center gap-y-1 sm:grid-cols-4 lg:max-w-none lg:grid-cols-8"
@@ -385,9 +385,8 @@ export default function App() {
               <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">{HOME_SERVICES.capabilitiesLead}</p>
               <ul className="mt-5 grid gap-8 md:grid-cols-3 md:gap-10">
                 {HOME_SERVICES.capabilities.map((c) => (
-                  <li key={c.name} className="border-t border-brass/40 pt-4">
-                    <h3 className="font-serif text-2xl font-semibold text-bone">{c.name}</h3>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-bone/70">{c.body}</p>
+                  <li key={c.name} className="border-t border-brass/40 pt-4 font-sans text-base leading-relaxed text-bone/75">
+                    <strong className="font-bold text-bone">{c.name}:</strong> {c.body}
                   </li>
                 ))}
               </ul>
@@ -484,7 +483,7 @@ export default function App() {
             {HOME_FAQ.faqs.map(([q, a], i) => (
               <details key={q} className="group border-b border-onyx/15 py-5" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 font-serif text-2xl font-semibold leading-tight text-onyx transition-colors duration-300 marker:hidden group-open:text-tidepool hover:text-tidepool/80 [&::-webkit-details-marker]:hidden">
-                  {q}
+                  <h3>{q}</h3>
                   <Icon name="plus" className="h-4 w-4 shrink-0 translate-y-0.5 text-brass transition-transform duration-300 group-open:rotate-45" />
                 </summary>
                 <p className="mt-4 max-w-[62ch] font-sans text-base leading-relaxed text-onyx/70">{a}</p>
