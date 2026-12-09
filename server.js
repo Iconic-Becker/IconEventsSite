@@ -11,6 +11,8 @@ import { createServer } from "node:http"
 import { readFileSync, existsSync, statSync } from "node:fs"
 import { join, extname, normalize, resolve } from "node:path"
 import { gzipSync, brotliCompressSync, constants } from "node:zlib"
+import { pathToFileURL } from "node:url"
+import { createEodFromEnv } from "./server/eod.js"
 
 const ROOT = resolve("dist")
 const PORT = process.env.PORT || 3000
@@ -119,8 +121,42 @@ const MOVED = {
   "/services/event-strategy": "/services",
 }
 
-createServer((req, res) => {
+function sendJson(res, status, body) {
+  const payload = Buffer.from(JSON.stringify(body))
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": payload.length,
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow",
+  })
+  res.end(payload)
+}
+
+// Static files stay GET/HEAD. /api/eod is the one place that accepts a POST:
+// the end of day check-in writes straight to the team's sheet.
+function onRequest(req, res, eod) {
   const method = req.method || "GET"
+  let url
+  try {
+    url = new URL(req.url || "/", "http://127.0.0.1")
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" })
+    res.end("Bad request")
+    return
+  }
+
+  if (url.pathname.startsWith("/api/")) {
+    eod.handle(req, res, url).then((handled) => {
+      if (handled === false && !res.writableEnded) sendJson(res, 404, { error: "Not found" })
+    }).catch((err) => {
+      if (res.writableEnded) return
+      console.error("eod api error:", err && err.message ? err.message : "unknown")
+      sendJson(res, 500, { error: "Something went wrong. Try again in a minute." })
+    })
+    return
+  }
+
   if (method !== "GET" && method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" })
     return res.end()
@@ -166,6 +202,13 @@ createServer((req, res) => {
     "Cache-Control": cacheControl(served, ext, status),
     "X-Content-Type-Options": "nosniff",
   }
+  // The check-in page is unlisted. Do not cache it, and do not let the token
+  // in the query string leak through a referrer.
+  if (served === "/eod" || served.startsWith("/eod/")) {
+    headers["Cache-Control"] = "no-store"
+    headers["X-Robots-Tag"] = "noindex, nofollow"
+    headers["Referrer-Policy"] = "no-referrer"
+  }
   if (encoding) {
     headers["Content-Encoding"] = encoding
     headers.Vary = "Accept-Encoding"
@@ -173,6 +216,24 @@ createServer((req, res) => {
 
   res.writeHead(status, headers)
   res.end(method === "HEAD" ? undefined : payload)
-}).listen(PORT, () => {
-  console.log(`serving dist on :${PORT}`)
-})
+}
+
+export function createApp(options = {}) {
+  const eod = options.eod ?? createEodFromEnv()
+  return createServer((req, res) => onRequest(req, res, eod))
+}
+
+function isDirectRun() {
+  const entry = process.argv[1]
+  if (!entry) return false
+  return import.meta.url === pathToFileURL(resolve(entry)).href
+}
+
+if (isDirectRun()) {
+  if (process.env.EOD_MOCK === "1" && !process.env.RAILWAY_ENVIRONMENT) {
+    console.log("EOD mock mode is on. Check-ins stay in memory and reset when the process stops.")
+  }
+  createApp().listen(PORT, () => {
+    console.log(`serving dist on :${PORT}`)
+  })
+}

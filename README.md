@@ -18,6 +18,22 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build → dist/
 npm run preview  # preview the production build
+npm test         # end of day API, against an in-memory sheet
+```
+
+## End of day check-in
+
+`/eod` is a private team page. It is noindex, left out of the sitemap, and
+disallowed in robots.txt, the same way `/nextsteps` and `/signature` are.
+Each person opens their own link, `/eod?p=<name>&k=<token>`. The token, the
+Google service account, and the sheet id live in Railway variables, never in
+this repo. Setup is in [`docs/EOD.md`](docs/EOD.md).
+
+To click through the page without Google credentials:
+
+```bash
+npm run build
+EOD_MOCK=1 npm start   # http://localhost:3000/eod?p=joanne&k=dev
 ```
 
 ## Source-of-truth files (priority order)
