@@ -10,7 +10,9 @@
 import { createServer } from "node:http"
 import { readFileSync, existsSync, statSync } from "node:fs"
 import { join, extname, normalize, resolve } from "node:path"
+import { pathToFileURL } from "node:url"
 import { gzipSync, brotliCompressSync, constants } from "node:zlib"
+import { handleEodRequest } from "./eod.js"
 
 const ROOT = resolve("dist")
 const PORT = process.env.PORT || 3000
@@ -119,14 +121,22 @@ const MOVED = {
   "/services/event-strategy": "/services",
 }
 
-createServer((req, res) => {
+async function handle(req, res) {
   const method = req.method || "GET"
+  const served = (req.url || "/").split("?")[0]
+
+  // Staff check-in. Static GET/HEAD behaviour below is unchanged: compression,
+  // cache lifetimes and the 301 table all still apply to the site itself.
+  if (served.startsWith("/api/")) {
+    await handleEodRequest(req, res)
+    return
+  }
+
   if (method !== "GET" && method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" })
     return res.end()
   }
 
-  const served = (req.url || "/").split("?")[0]
   const moved = MOVED[served.replace(/\/+$/, "") || "/"]
   if (moved) {
     res.writeHead(301, { Location: moved, "Cache-Control": "public, max-age=3600" })
@@ -173,6 +183,22 @@ createServer((req, res) => {
 
   res.writeHead(status, headers)
   res.end(method === "HEAD" ? undefined : payload)
-}).listen(PORT, () => {
-  console.log(`serving dist on :${PORT}`)
+}
+
+const server = createServer((req, res) => {
+  handle(req, res).catch((err) => {
+    console.error(err && err.message ? err.message : err)
+    if (!res.headersSent) {
+      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" })
+      res.end("Server error")
+    }
+  })
 })
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  server.listen(PORT, () => {
+    console.log(`serving dist on :${PORT}`)
+  })
+}
+
+export { handle }
