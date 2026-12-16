@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react"
+import { factFor } from "../lib/eod-facts.js"
+import { greetingFor } from "../lib/eod-greetings.js"
 
 /* Private end-of-day check-in. The name is the personal link
    (/eod?p=<name>&k=<token>), so there is no name field. Missing or wrong
@@ -18,7 +20,7 @@ const STATUSES = [
 ]
 
 const fieldClass =
-  "w-full max-w-full border border-onyx/20 bg-white px-3 py-3 font-sans text-base text-onyx outline-none transition placeholder:text-onyx/40 focus:border-tidepool focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+  "w-full max-w-full border border-onyx/20 bg-white px-3 py-3 text-left font-sans text-base text-onyx outline-none transition placeholder:text-onyx/40 focus:border-tidepool focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
 
 function shiftISODate(iso, days) {
   const [year, month, day] = iso.split("-").map(Number)
@@ -44,8 +46,8 @@ function prettyDate(iso) {
 function Band({ children }) {
   return (
     <header className="bg-tidepool text-bone">
-      <div className="mx-auto w-full max-w-lg px-5 pb-8 pt-6">
-        <img src="/logos/IE_logo_white.png" alt="Iconic Events" className="h-16 w-auto" />
+      <div className="mx-auto w-full max-w-lg px-5 pb-8 pt-6 text-center">
+        <img src="/logos/IE_logo_white.png" alt="Iconic Events" className="mx-auto block h-16 w-auto" />
         {children}
       </div>
     </header>
@@ -54,7 +56,7 @@ function Band({ children }) {
 
 function Label({ id, children, hint }) {
   return (
-    <div className="mb-2">
+    <div className="mb-2 text-center">
       <label htmlFor={id} className="block font-sans text-xs font-bold uppercase tracking-[0.16em] text-onyx">
         {children}
       </label>
@@ -215,6 +217,8 @@ export default function Eod() {
   }
 
   const greetingDate = prettyDate(date || today)
+  const hello = greetingFor(name, today)
+  const fact = factFor(name, today)
 
   return (
     <main className="min-h-screen bg-bone text-onyx">
@@ -223,7 +227,7 @@ export default function Eod() {
           <Band>
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-tight">End of day</h1>
           </Band>
-          <div className="mx-auto max-w-lg px-5 py-8">
+          <div className="mx-auto max-w-lg px-5 py-8 text-center">
             <p className="font-sans text-base text-onyx/70">Loading your check-in.</p>
           </div>
         </>
@@ -232,7 +236,7 @@ export default function Eod() {
       {view === "invalid" && (
         <>
           <Band />
-          <div className="mx-auto max-w-lg px-5 py-8">
+          <div className="mx-auto max-w-lg px-5 py-8 text-center">
             <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">{INVALID}</h1>
           </div>
         </>
@@ -241,7 +245,7 @@ export default function Eod() {
       {view === "error" && (
         <>
           <Band />
-          <div className="mx-auto max-w-lg px-5 py-8">
+          <div className="mx-auto max-w-lg px-5 py-8 text-center">
             <p role="alert" className="font-serif text-3xl font-semibold leading-tight">
               {loadError}
             </p>
@@ -259,12 +263,15 @@ export default function Eod() {
       {view === "done" && (
         <>
           <Band />
-          <div className="mx-auto max-w-lg px-5 py-8">
-            <h1 className="font-serif text-4xl font-semibold leading-tight">Thanks, {name}. You&rsquo;re done for today.</h1>
+          <div className="mx-auto max-w-lg px-5 py-8 text-center">
+            <h1 className="text-balance font-serif text-4xl font-semibold leading-tight">Thanks, {name}. You&rsquo;re done for today.</h1>
             {greetingDate ? <p className="mt-3 font-sans text-sm text-onyx/60">{greetingDate}</p> : null}
-            <p className="mt-5 max-w-[36ch] font-sans text-base leading-relaxed text-onyx/80">
-              If you need to change it, send this day again from the same link.
-            </p>
+            {fact ? (
+              <div className="mx-auto mt-14 max-w-md border-y border-brass px-2 py-8">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass">Fun fact of the day</p>
+                <p className="mt-5 text-balance font-serif text-4xl font-semibold leading-snug text-tidepool">{fact}</p>
+              </div>
+            ) : null}
           </div>
         </>
       )}
@@ -272,7 +279,7 @@ export default function Eod() {
       {view === "ready" && (
         <>
           <Band>
-            <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.05]">Hi {name}. Quick end of day.</h1>
+            <h1 className="mt-6 text-balance font-serif text-3xl font-semibold leading-tight sm:text-4xl">{hello}</h1>
             {greetingDate ? <p className="mt-2 font-sans text-sm text-bone/75">{greetingDate}</p> : null}
           </Band>
           <form noValidate onSubmit={onSubmit} autoComplete="off" className="mx-auto max-w-lg space-y-8 px-5 py-8">
@@ -296,11 +303,11 @@ export default function Eod() {
             </div>
 
             <section aria-labelledby="eod-items-label">
-              <h2 id="eod-items-label" className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-onyx">
+              <h2 id="eod-items-label" className="text-center font-sans text-xs font-bold uppercase tracking-[0.16em] text-onyx">
                 Your SU items this week
               </h2>
               {items.length === 0 ? (
-                <p className="mt-3 font-sans text-base leading-relaxed text-onyx/80">No open SU items this week.</p>
+                <p className="mt-3 text-center font-sans text-base leading-relaxed text-onyx/80">No open SU items this week.</p>
               ) : (
                 <ul className="mt-3 space-y-3">
                   {items.map((item) => (
@@ -374,8 +381,8 @@ export default function Eod() {
               />
             </div>
 
-            <fieldset>
-              <legend className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-onyx">Energy today</legend>
+            <fieldset className="text-center">
+              <legend className="mx-auto block w-full text-center font-sans text-xs font-bold uppercase tracking-[0.16em] text-onyx">Energy today</legend>
               <p className="mt-1 font-sans text-sm text-onyx/60">1 is drained. 5 is full.</p>
               <div role="radiogroup" aria-label="Energy today" className="mt-3 flex gap-2">
                 {[1, 2, 3, 4, 5].map((value) => {
@@ -417,7 +424,7 @@ export default function Eod() {
             </div>
 
             {error ? (
-              <p role="alert" className="font-sans text-sm leading-relaxed text-[#a3271f]">
+              <p role="alert" className="text-center font-sans text-sm leading-relaxed text-[#a3271f]">
                 {error}
               </p>
             ) : null}
