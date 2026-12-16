@@ -266,11 +266,11 @@ export default function Eod() {
           <div className="mx-auto max-w-lg px-5 py-8 text-center">
             <h1 className="text-balance font-serif text-4xl font-semibold leading-tight">Thanks, {name}. You&rsquo;re done for today.</h1>
             {greetingDate ? <p className="mt-3 font-sans text-sm text-onyx/60">{greetingDate}</p> : null}
-            <p className="mx-auto mt-5 max-w-[36ch] font-sans text-base leading-relaxed text-onyx/80">
-              If you need to change it, send this day again from the same link.
-            </p>
             {fact ? (
-              <p className="mx-auto mt-10 max-w-md text-balance font-serif text-2xl font-semibold leading-snug text-onyx">{fact}</p>
+              <div className="mx-auto mt-14 max-w-md border-y border-brass px-2 py-8">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass">Fun fact of the day</p>
+                <p className="mt-5 text-balance font-serif text-4xl font-semibold leading-snug text-tidepool">{fact}</p>
+              </div>
             ) : null}
           </div>
         </>
