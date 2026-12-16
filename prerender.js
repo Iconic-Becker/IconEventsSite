@@ -135,6 +135,19 @@ ROUTES.push({
   sitemap: false,
 })
 
+// Staff check-in. Prerendered so a refresh resolves, kept out of the sitemap,
+// and marked noindex. The personal token lives in the query string, so this
+// page is also rendered without the analytics tag that would otherwise receive
+// that URL.
+ROUTES.push({
+  path: '/eod',
+  title: 'End of day | Iconic Events',
+  description: 'Private end of day check-in for the Iconic Events team.',
+  image: '/og/default.jpg',
+  sitemap: false,
+  private: true,
+})
+
 
 const template = fs.readFileSync('dist/index.html', 'utf-8')
 
@@ -179,10 +192,18 @@ function socialTags(route) {
   ].map((tag) => `  ${tag}`).join('\n')
 }
 
+// The check-in link carries a token. Drop the tag manager on that page so the
+// token is not sent out with the page URL. Other pages keep it.
+function withoutAnalytics(html) {
+  return html
+    .replace(/\s*<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/, '')
+    .replace(/\s*<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/, '')
+}
+
 for (const route of ROUTES) {
   // A split page's code has to be loaded before it can render to a string.
   await preloadRoute(route.path)
-  const html = template
+  let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(route.title)}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,
@@ -196,9 +217,11 @@ for (const route of ROUTES) {
         route.sitemap === false
           ? '  <meta name="robots" content="noindex, nofollow" />\n'
           : '  <meta name="robots" content="index, follow" />\n'
-      }  </head>`
+      }${route.private ? '  <meta name="referrer" content="no-referrer" />\n' : ''}  </head>`
     )
     .replace('<div id="root"></div>', `<div id="root">${render(route.path)}</div>`)
+
+  if (route.private) html = withoutAnalytics(html)
 
   // Write both route/index.html and route.html so the extensionless URL
   // resolves on static servers that prefer either convention.

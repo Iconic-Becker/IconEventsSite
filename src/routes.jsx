@@ -3,6 +3,7 @@ import App from "./App.jsx"
 import CaseStudyPage, { CaseStudyNotFound } from "./components/CaseStudyPage.jsx"
 import CaseStudiesIndex from "./components/CaseStudiesIndex.jsx"
 import NextSteps from "./components/NextSteps.jsx"
+import Eod from "./components/Eod.jsx"
 import Vendors from "./components/Vendors.jsx"
 import Contact from "./components/Contact.jsx"
 import AboutPage from "./components/AboutPage.jsx"
@@ -42,6 +43,9 @@ export function routeFor(pathname) {
   const path = clean(pathname)
 
   if (path === "/nextsteps") return <NextSteps />
+
+  // Staff check-in. Personal link only, noindex, not in the nav or sitemap.
+  if (path === "/eod") return <Eod />
 
   // One page for everyone selling to us. /partners was the earlier URL and
   // is redirected to this one by the server, so links already shared still
