@@ -270,10 +270,7 @@ export default function Eod() {
               If you need to change it, send this day again from the same link.
             </p>
             {fact ? (
-              <div className="mx-auto mt-10 max-w-md bg-tidepool-tint px-5 py-6 text-onyx">
-                <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-tidepool">Fun fact of the day</p>
-                <p className="mt-3 text-balance font-serif text-2xl font-semibold leading-snug">{fact}</p>
-              </div>
+              <p className="mx-auto mt-10 max-w-md text-balance font-serif text-2xl font-semibold leading-snug text-onyx">{fact}</p>
             ) : null}
           </div>
         </>
