@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { factFor } from "../lib/eod-facts.js"
 import { greetingFor } from "../lib/eod-greetings.js"
 
 /* Private end-of-day check-in. The name is the personal link
@@ -217,6 +218,7 @@ export default function Eod() {
 
   const greetingDate = prettyDate(date || today)
   const hello = greetingFor(name, today)
+  const fact = factFor(name, today)
 
   return (
     <main className="min-h-screen bg-bone text-onyx">
@@ -267,6 +269,12 @@ export default function Eod() {
             <p className="mx-auto mt-5 max-w-[36ch] font-sans text-base leading-relaxed text-onyx/80">
               If you need to change it, send this day again from the same link.
             </p>
+            {fact ? (
+              <div className="mx-auto mt-10 max-w-md bg-tidepool-tint px-5 py-6 text-onyx">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-tidepool">Fun fact of the day</p>
+                <p className="mt-3 text-balance font-serif text-2xl font-semibold leading-snug">{fact}</p>
+              </div>
+            ) : null}
           </div>
         </>
       )}

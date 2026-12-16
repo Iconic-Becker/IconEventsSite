@@ -57,7 +57,7 @@ export const GREETINGS = [
   "Hi {name}. Go be a person, not a task list.",
 ]
 
-function hashDay(value) {
+export function hashDay(value) {
   let hash = 2166136261
   for (let i = 0; i < value.length; i++) {
     hash ^= value.charCodeAt(i)
@@ -66,10 +66,16 @@ function hashDay(value) {
   return hash >>> 0
 }
 
-export function greetingFor(name, isoDate) {
+export function greetingIndex(name, isoDate) {
   const who = String(name || "").trim()
   const day = String(isoDate || "")
-  if (!who || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return ""
-  const index = hashDay(`${day}|${who.toLowerCase()}`) % GREETINGS.length
+  if (!who || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return -1
+  return hashDay(`${day}|${who.toLowerCase()}`) % GREETINGS.length
+}
+
+export function greetingFor(name, isoDate) {
+  const index = greetingIndex(name, isoDate)
+  if (index < 0) return ""
+  const who = String(name || "").trim()
   return GREETINGS[index].replaceAll("{name}", who)
 }
