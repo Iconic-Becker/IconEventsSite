@@ -197,16 +197,6 @@
    ]
   ]
  },
- "/images/clients/ali-awad.webp": {
-  "w": 640,
-  "h": 800,
-  "set": [
-   [
-    "/images/clients/ali-awad-480.webp",
-    480
-   ]
-  ]
- },
  "/images/clients/ravi-abuvala.webp": {
   "w": 640,
   "h": 800,
@@ -256,16 +246,6 @@
    [
     "/images/gallery/g24-960.webp",
     960
-   ]
-  ]
- },
- "/images/clients/ben-newman.webp": {
-  "w": 640,
-  "h": 800,
-  "set": [
-   [
-    "/images/clients/ben-newman-480.webp",
-    480
    ]
   ]
  },

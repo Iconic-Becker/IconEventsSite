@@ -25,7 +25,7 @@ function useInView(threshold = 0.25) {
   return [ref, seen]
 }
 
-// Animate a stat value (e.g. "$1.8M", "146K", "40+", "100%") from 0 → target
+// Animate a stat value (e.g. "$146K", "40+", "100%") from 0 → target
 // once `run` is true, preserving its prefix and suffix.
 function CountUp({ value, run, className }) {
   const reduce =

@@ -16,7 +16,7 @@ const TITLE = "Client Reviews | Iconic Events"
 const DESCRIPTION =
   "What founders and creators say about working with Iconic Events, in their own words, with the event each review comes from."
 
-const REVIEWS = CASE_STUDIES.filter((s) => s.testimonial?.approved).map((s) => ({
+export const REVIEWS = CASE_STUDIES.filter((s) => s.testimonial?.approved).map((s) => ({
   slug: s.slug,
   quote: s.testimonial.quote,
   name: s.details.client,
@@ -38,7 +38,7 @@ const embedSrc = (url) => {
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null
 }
 
-function VideoReviews() {
+export function VideoReviews() {
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">

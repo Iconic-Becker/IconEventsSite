@@ -13,7 +13,6 @@ Nothing here can start without you.
 |---|---|---|
 | 2 | **The five new pages** | About, FAQ, Recaps, and two more I cannot read from the screenshot. Tell me what each holds. Note "Recaps" may be the same thing as the case studies grid; worth deciding before both get built. |
 | 3 | **Shelby Sapp testimonial** | Quote, name, role, image. The section on `/nextsteps` stays hidden until it is filled. Her event is Women and Wealth. |
-| 5 | **Ben Newman quote** | Verbatim words, written permission, and his exact job title. The quote on file is sample copy with `approved: false`, so nothing renders and Review schema is withheld. |
 | 6 | **Two video testimonials need their events** | Scott Rodrigues and Daniel Dipilato are on `/reviews` without an event. Name the event (and a title if wanted) for each, and they get a case study link. |
 | 9 | **PimCon** | Dated "Oct 2026?" and may not have happened. Confirm before it is written up. |
 | 27 | **Two trusted-by logos are stand-ins** | Live now, but neither is the real artwork. **Closers.io** was supplied in its dark brand colour, `#041116`, within a few values of the section background; it is reversed to bone here, red half disc included, because the red went muddy at the row's opacity. **Women & Wealth** was not in the batch of five, so it is re-canvassed onto 1400x400 at 24% fill. Both files were sent more than once and never arrived, so try another route: commit them to the repo directly, or rename before sending. Keep new logos on the 1400x400 canvas and **do not trim them**. |
@@ -197,6 +196,8 @@ deployed.
 ## Recently shipped
 
 For context on what is already done, so it does not get re-raised.
+
+- Ben Newman and Ali Awad taken off the site at Iconic's call (17 Dec 2026): the $1.8M Palms figure on `/about`, the hidden $1.8M receipt, their sample quotes and their headshots. Do not name, quote or credit figures to either. Their events still appear, unlinked, in the case studies event list.
 
 - `/services` rebuilt as a scope document (Icon, 26 Oct 2026, after two passes modelled on Everlast's page were turned down for looking like it): a contents column that stays put, the six zones of service and support (Icon's term) as numbered entries with their deliverables set out as a schedule, a brass line of authority that fills as you read, a plate per zone from the case study photography, and the formats as a ledger. Hero centred, no colophon, the plate bleeding off the left of the page. Brand fonts only.
 

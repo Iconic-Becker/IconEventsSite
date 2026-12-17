@@ -162,7 +162,7 @@ export default function AboutPage() {
               <p className="mt-6">The people who end up in that room, an audience considering a premium offer, a membership, or a sponsorship pitched from the stage, feel that same engineering. The event reads as deliberate: a stage built around what the offer needs to prove, lighting and space designed around how a room reads trust, and a single point of authority running the event.</p>
             </div>
             <div>
-              <p>Our published case work backs that up. A 2023 event we built for Ben Newman at the Palms Casino Resort generated $1.8 million in membership sales across 150 attendees, and its 2024 follow-up sold out completely. An event ecosystem by design helped grow PMU World from 40 attendees to over 2,000 in just two years. A single-night event we built for Bad After Dark produced $146,000 in sponsorships within six days.</p>
+              <p>Our published case work backs that up. An event ecosystem by design helped grow PMU World from 40 attendees to over 2,000 in just two years. A single-night event we built for Bad After Dark produced $146,000 in sponsorships within six days.</p>
               <p className="mt-6">If a launch, a membership tier, or a sponsorship push is riding on your next room, begin with the vision call. No pricing is discussed on it. We accept a limited number of engagements each year and turn down more than we accept.</p>
             </div>
           </div>

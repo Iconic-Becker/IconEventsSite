@@ -1,35 +1,21 @@
 import { useEffect } from "react"
 import { responsive } from "../lib/img.js"
-import { GALLERY } from "../content.js"
+import { GALLERY, NUMBERS } from "../content.js"
 import { CASE_STUDIES } from "../case-studies.js"
 import { claimEnquiryConversion } from "../lib/conversion.js"
 import SiteFooter from "./SiteFooter.jsx"
-
-/* The one testimonial this page carries. Set here rather than pulled from
-   TESTIMONIALS in src/content.js: it is a deliberate choice, not whatever
-   happens to be first in that list, and the heading claims it is the most
-   recent.
-
-   TODO(content): fill from Shelby Sapp's page. The section does not render
-   until quote and name are both set, so the page never shows an empty frame
-   or a stale stand-in. */
-const FEATURED_TESTIMONIAL = {
-  quote: "",
-  name: "",
-  role: "",
-  img: "",
-}
+import { REVIEWS, VideoReviews } from "./ReviewsPage.jsx"
 
 /* The thank you page a visitor reaches after a successful enquiry, at
    /thank-you. /nextsteps was its first URL and still renders it, so links and
    tags set up against that path keep working.
 
-   Its job is to close the loop, then keep them on the site: proof from a
-   client, the work itself, and the room in photographs. It is also where the
+   Its job is to close the loop, then remind them who they just wrote to:
+   the figures the homepage stands behind, clients in their own words, the
+   work itself, and the room in photographs. Only approved quotes appear, the
+   same ones /reviews carries, so a new one shows here once it is approved. It is also where the
    enquiry conversion is counted: see src/lib/conversion.js. */
 export default function NextSteps() {
-  const testimonial = FEATURED_TESTIMONIAL
-  const hasTestimonial = Boolean(testimonial.quote && testimonial.name)
   const studies = CASE_STUDIES.slice(0, 3)
   const frames = GALLERY.band.slice(0, 6)
 
@@ -87,46 +73,79 @@ export default function NextSteps() {
         <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
           <img src="/logos/IE_sigil_gold.png" alt="" className="h-12 w-auto" />
           <p className="mt-9 font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">
-            Request confirmed
+            Request received
           </p>
-          <h1 className="mt-5 max-w-[20ch] font-serif text-4xl font-semibold leading-[0.98] sm:text-7xl">
-            Your request is in. We&rsquo;ll be in touch.
+          <h1 className="mt-5 max-w-[20ch] font-serif text-5xl font-semibold leading-[0.98] sm:text-8xl">
+            Huzzah. We&rsquo;ve got it.
           </h1>
-          <p className="mt-7 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/70">
-            A senior director has your brief and will write to you within 48 hours. If we are not the right
-            fit, we will tell you on the first call.
+          <p className="mt-7 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/70 sm:text-xl">
+            Your brief is with the team. A director will read it and get back to you as soon as we can,
+            within 48 hours at the latest.
+          </p>
+          <p className="mt-4 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/70 sm:text-xl">
+            While you wait, here is who you just got in touch with.
           </p>
         </div>
       </section>
 
-      {/* testimonial */}
-      {hasTestimonial && (
-      <section className="border-b border-bone/10 py-16 sm:py-24">
+      {/* who they wrote to: the homepage's figures, nothing new claimed */}
+      <section aria-labelledby="who" className="border-b border-bone/10 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">
-            Our most recent testimonial
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">Who you just wrote to</p>
+          <h2 id="who" className="mt-4 max-w-[22ch] font-serif text-4xl font-semibold leading-none sm:text-6xl">
+            You chose well.
+          </h2>
+          <p className="mt-6 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/65">
+            An event production company in Miami and Las Vegas, engineering rooms since 2017 for founders,
+            brands and creators whose reputation rides on the result. Strategy, creative, production and the
+            night itself, under one line of authority.
           </p>
-          <div className="mt-9 grid items-center gap-9 md:grid-cols-[0.34fr_1fr] md:gap-14">
-            <img
-              src={testimonial.img}
-              alt={testimonial.name}
-              className="aspect-square w-full max-w-[260px] object-cover grayscale"
-            />
-            <div>
-              <blockquote className="max-w-[24ch] font-serif text-3xl font-semibold leading-tight sm:text-5xl">
-                {testimonial.quote}
-              </blockquote>
-              <p className="mt-7 font-serif text-2xl">
-                {testimonial.name}
-                <span className="mt-2 block font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-brass">
-                  {testimonial.role}
-                </span>
-              </p>
-            </div>
-          </div>
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-0">
+            {NUMBERS.map(({ value, label }, i) => (
+              <div key={label} className={`flex flex-col ${i > 0 ? "lg:border-l lg:border-brass/25 lg:pl-8" : ""}`}>
+                <dt className="mt-3 font-sans text-[11px] uppercase leading-snug tracking-[0.14em] text-bone/55">{label}</dt>
+                <dd className="order-first font-serif text-5xl font-semibold leading-none text-brass sm:text-7xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+
+      {/* clients, in writing, then on camera */}
+      {REVIEWS.length > 0 && (
+        <section aria-labelledby="clients" className="bg-bone py-16 text-onyx sm:py-24">
+          <div className="mx-auto max-w-4xl px-5 sm:px-6">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-tidepool">From our clients</p>
+            <h2 id="clients" className="mt-4 font-serif text-4xl font-semibold leading-none sm:text-6xl">
+              Don&rsquo;t take our word for it.
+            </h2>
+            <ul className="mt-12 space-y-16">
+              {REVIEWS.map((r) => (
+                <li key={r.slug}>
+                  <figure>
+                    <span aria-hidden="true" className="block font-serif text-7xl leading-none text-brass">&ldquo;</span>
+                    <blockquote className="mt-2 font-serif text-2xl leading-snug sm:text-4xl">{r.quote}</blockquote>
+                    <figcaption className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t-4 border-tidepool pt-4">
+                      <span className="font-sans text-sm font-bold uppercase tracking-[0.14em]">{r.name}</span>
+                      {r.title && <span className="font-sans text-sm text-onyx/60">{r.title}</span>}
+                      <a
+                        href={`/case-studies/${r.slug}`}
+                        className="ml-auto font-sans text-xs font-bold uppercase tracking-[0.16em] text-tidepool underline decoration-brass underline-offset-4 transition hover:text-brass"
+                      >
+                        {r.event} →
+                      </a>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       )}
+
+      <div className="border-b border-bone/10">
+        <VideoReviews />
+      </div>
 
       {/* case studies */}
       <section className="border-b border-bone/10 py-16 sm:py-24">
@@ -134,7 +153,7 @@ export default function NextSteps() {
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">
-                While you wait
+                The work
               </p>
               <h2 className="mt-4 max-w-[22ch] font-serif text-4xl font-semibold leading-none sm:text-6xl">
                 Read how the rooms were built.

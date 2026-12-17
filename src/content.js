@@ -726,11 +726,12 @@ export const METHOD = {
 }
 
 /* ── 09 · RECEIPTS ────────────────────────────────────────────────────── */
+// Ben Newman's $1.8M came off on 17 Dec 2026 at Iconic's call, with his and
+// Ali Awad's quotes below. Neither is to be named or quoted on the site.
 export const RECEIPTS = {
   eyebrow: "Receipts",
   title: V("The only numbers that matter.", "The only numbers that matter."),
   stats: [
-    { id: "n1", value: "$1.8M", img: "/images/gallery/g32.webp", label: V("membership, from 150 seats", "membership from 150 seats") },
     { id: "n2", value: "$146K", img: "/images/gallery/g34.webp", label: V("sponsorship, in six days", "sponsorship in 6 days") },
     { id: "n3", value: "40+", img: "/images/gallery/g25.webp", label: V("rooms engineered", "rooms engineered") },
     { id: "n4", value: "100%", img: "/images/gallery/g24.webp", imgPos: "center 52%", label: V("2024 events sold out", "2024 events sold out") },
@@ -742,8 +743,6 @@ export const TESTIMONIALS = {
   eyebrow: "From the Host",
   title: V("They sold from our rooms. Hear them say so.", "They sold from our rooms. Hear it from them."),
   items: [
-    { id: "t1", img: "/images/clients/ben-newman.webp", duration: "00:42", name: "Ben Newman", role: V("Palms Casino Resort", "Palms Casino Resort"), quote: V("“The room did what a year of marketing couldn't.”", "“The room did what a year of marketing couldn't.”") },
-    { id: "t2", img: "/images/clients/ali-awad.webp", duration: "01:18", name: "Ali Awad", role: V("The CEO Lawyer Summit", "The CEO Lawyer Summit"), quote: V("“They engineered the room to close. It closed.”", "“They engineered the room to close. It closed.”") },
     { id: "t3", img: "/images/clients/eddie-maalouf.webp", duration: "00:56", name: "Eddie Maalouf", role: V("Bad After Dark", "Bad After Dark"), quote: V("“$146K in six days. From one night.”", "“$146K in 6 days. From one night.”") },
   ],
 }
