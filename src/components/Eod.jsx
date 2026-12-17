@@ -54,6 +54,41 @@ function Band({ children }) {
   )
 }
 
+function Flame() {
+  return (
+    <svg viewBox="0 0 24 32" aria-hidden="true" className="mx-auto h-10 w-8 text-brass">
+      <path
+        fill="currentColor"
+        d="M12.2 1.2c.3 3.4-1.6 5.6-3 7.6-1.6 2.2-3.2 4-3.2 7.2 0 4.6 3.2 8 7.2 8 4 0 7-3.2 7-7.4 0-2.6-1-4.6-2.4-6.4-.2 2-1.6 3.2-2.8 3.2-.4-2.8.6-5.2 1.8-7.4C15.4 5.6 14 3.2 12.2 1.2z"
+      />
+    </svg>
+  )
+}
+
+function dayWord(count) {
+  return count === 1 ? "day" : "days"
+}
+
+function Streak({ streak }) {
+  const current = streak.current
+  const best = streak.best
+  const teamTop = streak.teamTop
+  return (
+    <section
+      aria-label={`${current} ${dayWord(current)} streak. Your best is ${best} ${dayWord(best)}. Top streak on the team right now is ${teamTop} ${dayWord(teamTop)}.`}
+      className="mx-auto mt-12 max-w-md"
+    >
+      <Flame />
+      <p className="mt-3 font-serif text-5xl font-semibold leading-none text-tidepool">{current}-day streak</p>
+      {streak.milestone ? (
+        <p className="mt-4 text-balance font-serif text-2xl font-semibold leading-snug text-brass">{streak.milestone}</p>
+      ) : null}
+      <p className="mt-5 font-sans text-sm text-onyx/70">Your best: {best} {dayWord(best)}</p>
+      <p className="mt-1 font-sans text-sm text-onyx/70">Top streak on the team right now: {teamTop} {dayWord(teamTop)}</p>
+    </section>
+  )
+}
+
 function Label({ id, children, hint }) {
   return (
     <div className="mb-2 text-center">
@@ -80,6 +115,7 @@ export default function Eod() {
   const [need, setNeed] = useState("")
   const [error, setError] = useState("")
   const [sending, setSending] = useState(false)
+  const [streak, setStreak] = useState(null)
 
   useEffect(() => {
     document.title = TITLE
@@ -207,6 +243,7 @@ export default function Eod() {
         return
       }
       if (data.name) setName(data.name)
+      setStreak(data.streak && Number.isInteger(data.streak.current) ? data.streak : null)
       setView("done")
       window.scrollTo(0, 0)
     } catch {
@@ -266,6 +303,7 @@ export default function Eod() {
           <div className="mx-auto max-w-lg px-5 py-8 text-center">
             <h1 className="text-balance font-serif text-4xl font-semibold leading-tight">Thanks, {name}. You&rsquo;re done for today.</h1>
             {greetingDate ? <p className="mt-3 font-sans text-sm text-onyx/60">{greetingDate}</p> : null}
+            {streak ? <Streak streak={streak} /> : null}
             {fact ? (
               <div className="mx-auto mt-14 max-w-md border-y border-brass px-2 py-8">
                 <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass">Fun fact of the day</p>

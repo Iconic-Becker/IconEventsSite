@@ -20,6 +20,7 @@
  *   Form Responses  created, with a header row, if it is missing
  */
 import { createHash, createSign, timingSafeEqual } from "node:crypto"
+import { entriesFromSheet, streakSummary } from "./src/lib/eod-streaks.js"
 
 export const MSG = {
   invalid: "This link is not valid. Ask Claire for your personal link.",
@@ -83,6 +84,7 @@ const OPEN_COLUMNS = ["week", "person", "event", "item", "text", "status"]
 
 let tokenCache = { key: "", token: "", exp: 0 }
 let openCache = { key: "", at: 0, rows: null }
+let eodLogCache = { key: "", at: 0, entries: null }
 let headersReadyFor = ""
 const attempts = new Map()
 const remembered = new Map()
@@ -90,6 +92,7 @@ const remembered = new Map()
 export function resetEodState() {
   tokenCache = { key: "", token: "", exp: 0 }
   openCache = { key: "", at: 0, rows: null }
+  eodLogCache = { key: "", at: 0, entries: null }
   headersReadyFor = ""
   attempts.clear()
   remembered.clear()
@@ -507,6 +510,26 @@ async function loadOpenItems(sheets, sheetId, nowMs) {
   return rows
 }
 
+/* Date and name only. One read, kept for about a minute, and the row just
+   written is added in memory so the streak includes it without a second fetch. */
+async function loadEodLog(sheets, sheetId, nowMs) {
+  if (eodLogCache.key === sheetId && eodLogCache.entries && nowMs - eodLogCache.at < OPEN_ITEMS_TTL_MS) {
+    return eodLogCache.entries
+  }
+  const data = await sheets.get(a1("EOD", "A:B"))
+  const entries = entriesFromSheet(data.values || [])
+  eodLogCache = { key: sheetId, at: nowMs, entries }
+  return entries
+}
+
+function withLoggedEntry(entries, date, name) {
+  const who = String(name || "").trim().toLowerCase()
+  if (!who || entries.some((entry) => entry.date === date && entry.name === who)) return entries
+  const next = entries.concat([{ date, name: who }])
+  if (eodLogCache.entries === entries) eodLogCache = { ...eodLogCache, entries: next }
+  return next
+}
+
 async function ensureSheets(sheets, sheetId) {
   if (headersReadyFor === sheetId) return
   const meta = await sheets.meta()
@@ -761,7 +784,23 @@ async function postCheckin(req, res, env, fetchImpl, now) {
     return send(res, 500, { error: MSG.save })
   }
 
-  return send(res, 200, { ok: true, name: person.name, resubmission: Boolean(previous) })
+  let streak = null
+  try {
+    const log = await loadEodLog(sheets, env.EOD_SHEET_ID, nowMs)
+    streak = streakSummary({
+      entries: withLoggedEntry(log, date, person.name),
+      name: person.name,
+      submittedDate: date,
+      daleToday: todayISO("Asia/Seoul", nowDate),
+      othersToday: todayISO("America/Bogota", nowDate),
+    })
+  } catch (err) {
+    console.error(`eod streak: ${err.message}`)
+  }
+
+  const payload = { ok: true, name: person.name, resubmission: Boolean(previous) }
+  if (streak) payload.streak = streak
+  return send(res, 200, payload)
 }
 
 export async function handleEodRequest(req, res, deps = {}) {
