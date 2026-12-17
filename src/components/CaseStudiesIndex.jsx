@@ -143,7 +143,7 @@ export default function CaseStudiesIndex() {
     if (description) {
       description.setAttribute(
         "content",
-        "Event production case studies from Iconic Events: how we built summits, masterminds, and launches for founders, creators, and agencies in six countries."
+        "Event production case studies from Iconic Events: how we built summits, masterminds, and launches for founders, creators, and agencies in eight countries."
       )
     }
   }, [])

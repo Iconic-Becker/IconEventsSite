@@ -28,7 +28,7 @@ const ROUTES = [
     path: '/case-studies',
     title: 'Event Production Case Studies for Founders | Iconic Events',
     description:
-      'Event production case studies from Iconic Events: how we built summits, masterminds, and launches for founders, creators, and agencies in six countries.',
+      'Event production case studies from Iconic Events: how we built summits, masterminds, and launches for founders, creators, and agencies in eight countries.',
     image: '/og/case-studies.jpg',
   },
   ...CASE_STUDIES.map((study) => ({

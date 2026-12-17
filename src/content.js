@@ -342,13 +342,13 @@ export const ABOUT = {
 /* ── THE NUMBERS ─────────────────────────────────────────────────────── */
 // A slim bar straight after About Us, the way the agencies Iconic benchmarks
 // against lead with three or four figures. Every figure is one the site
-// already stands behind: the hero's annual figure, the largest attendance in
-// the case studies (CreatorHub Live, PMU World 2025), Iconic's own country
-// list, and the founding year. No event count, at Iconic's call.
+// already stands behind: the hero's annual figure, Iconic's country count, and
+// the founding year. No event count, at Iconic's call. The single event
+// attendance figure came off on 17 Dec 2026 (Iconic: a weird stat), and the
+// country count went from six to eight on Iconic's word the same day.
 export const NUMBERS = [
   { value: "$100M+", label: "Moves through our events each year" },
-  { value: "1,500+", label: "Attendees at a single event" },
-  { value: "6", label: "Countries: US, UK, Spain, UAE, Mexico, Costa Rica" },
+  { value: "8", label: "Countries we have produced events in" },
   { value: "2017", label: "Founded" },
 ]
 

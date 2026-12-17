@@ -100,9 +100,9 @@ export default function NextSteps() {
             brands and creators whose reputation rides on the result. Strategy, creative, production and the
             night itself, under one line of authority.
           </p>
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-0">
+          <dl className="mt-12 grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-0">
             {NUMBERS.map(({ value, label }, i) => (
-              <div key={label} className={`flex flex-col ${i > 0 ? "lg:border-l lg:border-brass/25 lg:pl-8" : ""}`}>
+              <div key={label} className={`flex flex-col ${i > 0 ? "sm:border-l sm:border-brass/25 sm:pl-8" : ""}`}>
                 <dt className="mt-3 font-sans text-[11px] uppercase leading-snug tracking-[0.14em] text-bone/55">{label}</dt>
                 <dd className="order-first font-serif text-5xl font-semibold leading-none text-brass sm:text-7xl">{value}</dd>
               </div>
