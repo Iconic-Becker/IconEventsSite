@@ -33,6 +33,7 @@ original name.
 | 20 Scaling with Systems LIVE 2021 | `scaling-with-systems-live-2021/` | 14 of 16 |
 | 21 7-Figure Agency | `7-figure-agency/` | 16 |
 | 22 Takeover Live 1 | `takeover-live-1/` | 35 |
+| CreatorHub Live 2025 (sent in chat, 2026-12-17) | `creatorhub-live/` | 25 |
 
 **On `/gallery`.** Every photo here appears on the gallery page, each
 labelled with its event. The grid loads thumbnails, `NN-480.webp` and
@@ -671,3 +672,39 @@ The Behavior Panel Live and Behavior Pilot are separate events.
 - `33.webp` 33 DSC05303.jpg (1920x1280 original)
 - `34.webp` 34 _DSC7647.jpg (1920x1282 original)
 - `35.webp` 35 _DSC7659.jpg (1920x1282 original)
+
+## CreatorHub Live 2025
+
+`public/images/gallery/creatorhub-live/`
+
+Iconic's 25 selects, sent in chat on 2026-12-17 rather than as a zip, so
+there are no original file names to map; the files are numbered in the
+order they were sent. Each arrived at 2000px on the long edge. The full
+shoot (105 photos) sits in Drive under `CREATOR HUB 2025`. Photographer
+credit still to confirm.
+
+- `01.webp` mixer, crowd with hands up, DJ booth in purple
+- `02.webp` mixer, performer on stage beside the DJ booth
+- `03.webp` mixer, crowd in blue haze, phones raised
+- `04.webp` mixer, front row in blue haze with the stage timer
+- `05.webp` mixer, wide of the ballroom floor
+- `06.webp` main ballroom, audience at round tables
+- `07.webp` panel of three on the stage sofa (portrait)
+- `08.webp` the painted Lamborghini, head on
+- `09.webp` the painted Lamborghini, three quarter
+- `10.webp` the painted Lamborghini, front
+- `11.webp` the Lamborghini mid painting inside its enclosure
+- `12.webp` host on the mixer stage with the mic
+- `13.webp` keynote in red, close, hedge wall stage
+- `14.webp` keynote in red, pointing, hedge wall stage
+- `15.webp` keynote on the hedge wall stage, wide over the audience
+- `16.webp` panel on stage with the School of Hard Knocks screens
+- `17.webp` four speakers on the stage sofa
+- `18.webp` speaker lit from behind on the main stage
+- `19.webp` standing crowd filming the stage
+- `20.webp` four speakers on stage, crowd holding up phone lights
+- `21.webp` host in a red velvet jacket, hedge wall stage (portrait)
+- `22.webp` neon CHL letters in front of the hedge wall
+- `23.webp` speaker in a denim jacket on the main stage
+- `24.webp` four hosts waving from the stage
+- `25.webp` front rows on their feet, badges on
