@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { sendEnquiry, ENQUIRY_EMAIL } from "../lib/enquiry.js"
-import { navigate } from "../navigate.js"
+import { markEnquirySent, THANK_YOU_PATH } from "../lib/conversion.js"
 import { CTA } from "../content.js"
 import { useVoice } from "../voice.jsx"
 import Icon from "./Icon.jsx"
@@ -119,9 +119,10 @@ export default function Cta({ modal = false, split = false, eyebrow, title, asid
     setTried(true)
     if (!name.trim() || !emailOk || !company.trim() || !choicesMade) return
     /* Bots: the hidden field is filled, or the form went back too fast.
-       Show them the same receipt a person gets, send nothing, count nothing. */
+       They get a receipt in place and are never sent to /thank-you, so a
+       conversion counted on that URL is never a bot. Nothing is sent. */
     if (botcheck || Date.now() - shownAt.current < MIN_FILL_MS) {
-      navigate("/nextsteps")
+      setStatus("done")
       return
     }
     setStatus("loading")
@@ -130,15 +131,12 @@ export default function Cta({ modal = false, split = false, eyebrow, title, asid
       /* Only past a resolved send: the confirmation page is the receipt, so
          it must never appear for an enquiry that did not reach us. */
       setStatus("done")
-      /* The conversion. Fires only after the endpoint confirms delivery, so it
-         counts enquiries that actually reached us. Trigger on this event name
-         in GTM. */
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: "enquiry_submitted" })
-      // The SEO team's reporting expects GA4's lead event; both are pushed
-      // so nothing already wired to enquiry_submitted has to change.
-      window.dataLayer.push({ event: "generate_lead" })
-      navigate("/nextsteps")
+      /* The conversion events (enquiry_submitted and generate_lead) fire on
+         the thank you page, from this token, once it has loaded. See
+         src/lib/conversion.js. A full page load rather than a client side
+         route change, so every pixel sees a plain page view of the URL. */
+      markEnquirySent()
+      window.location.assign(THANK_YOU_PATH)
     } catch (error) {
       console.error("Enquiry failed to send:", error)
       setStatus("error")
@@ -181,6 +179,14 @@ export default function Cta({ modal = false, split = false, eyebrow, title, asid
         {aside}
         </div>
         <div className={split ? "relative bg-bone px-5 py-12 text-onyx sm:px-10 lg:py-24 lg:pl-16 lg:pr-[max(1.5rem,calc(50vw-34.5rem))]" : ""}>
+        {status === "done" && (
+          <div role="status" className={`border-t-4 border-brass pt-6 ${split ? "" : "mt-10"}`}>
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass">Request received</p>
+            <p className={`mt-4 font-serif text-3xl leading-snug ${split ? "text-onyx" : "text-bone"}`}>
+              Thank you. A director will be in touch within 48 hours.
+            </p>
+          </div>
+        )}
         {status !== "done" && (
           <>
             {status === "error" && (

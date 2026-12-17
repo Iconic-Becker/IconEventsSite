@@ -126,6 +126,18 @@ ROUTES.push({
   image: '/og/default.jpg',
 })
 
+// The thank you page after an enquiry, where the conversion is counted.
+// /nextsteps was its first URL and is kept so anything pointed at it still
+// resolves.
+ROUTES.push({
+  path: '/thank-you',
+  title: 'Request confirmed · Iconic Events',
+  description:
+    'Your request has been received. A director from Iconic Events will be in touch within 48 hours.',
+  image: '/og/default.jpg',
+  sitemap: false,
+})
+
 ROUTES.push({
   path: '/nextsteps',
   title: 'Request confirmed · Iconic Events',

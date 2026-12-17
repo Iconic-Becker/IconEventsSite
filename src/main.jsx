@@ -9,8 +9,7 @@ import './index.css'
 if (import.meta.env.DEV) assertLanderSlugsResolve(WORK)
 
 /* Routing is held in state rather than read once at module load, so the
-   enquiry form can move a visitor to /nextsteps without a server round trip
-   and the back button still works. The first render uses the path the page
+   back button still works. The first render uses the path the page
    was prerendered at, so hydration matches. */
 function Root() {
   const [path, setPath] = useState(window.location.pathname)
@@ -18,10 +17,8 @@ function Root() {
   useEffect(() => {
     const sync = () => setPath(window.location.pathname)
     window.addEventListener('popstate', sync)
-    window.addEventListener('app:navigate', sync)
     return () => {
       window.removeEventListener('popstate', sync)
-      window.removeEventListener('app:navigate', sync)
     }
   }, [])
 

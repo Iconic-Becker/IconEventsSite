@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { responsive } from "../lib/img.js"
 import { GALLERY } from "../content.js"
 import { CASE_STUDIES } from "../case-studies.js"
+import { claimEnquiryConversion } from "../lib/conversion.js"
 import SiteFooter from "./SiteFooter.jsx"
 
 /* The one testimonial this page carries. Set here rather than pulled from
@@ -19,18 +20,30 @@ const FEATURED_TESTIMONIAL = {
   img: "",
 }
 
-/* The confirmation page a visitor reaches after a successful enquiry.
-   Its job is to close the loop, then keep them on the site: proof from a
-   client, the work itself, and the room in photographs.
+/* The thank you page a visitor reaches after a successful enquiry, at
+   /thank-you. /nextsteps was its first URL and still renders it, so links and
+   tags set up against that path keep working.
 
-   Reached by client side navigation from the form, so it does not depend on
-   the host rewrite. A direct load or refresh of /nextsteps does, and that
-   rewrite is still outstanding. */
+   Its job is to close the loop, then keep them on the site: proof from a
+   client, the work itself, and the room in photographs. It is also where the
+   enquiry conversion is counted: see src/lib/conversion.js. */
 export default function NextSteps() {
   const testimonial = FEATURED_TESTIMONIAL
   const hasTestimonial = Boolean(testimonial.quote && testimonial.name)
   const studies = CASE_STUDIES.slice(0, 3)
   const frames = GALLERY.band.slice(0, 6)
+
+  /* The conversion. Only a visit that follows a confirmed send carries the
+     token, so a refresh, a bookmark or a bot counts nothing. Trigger on these
+     event names in GTM. generate_lead is GA4's own lead event, which the SEO
+     team's reporting expects; enquiry_submitted is kept so nothing already
+     wired to it has to change. */
+  useEffect(() => {
+    if (!claimEnquiryConversion()) return
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({ event: "enquiry_submitted" })
+    window.dataLayer.push({ event: "generate_lead" })
+  }, [])
 
   useEffect(() => {
     document.title = "Request confirmed · Iconic Events"

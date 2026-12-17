@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /nextsteps
+Disallow: /thank-you
 Disallow: /partners
 Disallow: /signature
 Disallow: /eod

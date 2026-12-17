@@ -42,7 +42,9 @@ export function preloadRoute(pathname) {
 export function routeFor(pathname) {
   const path = clean(pathname)
 
-  if (path === "/nextsteps") return <NextSteps />
+  // The thank you page after an enquiry. /nextsteps was its first URL and
+  // still renders it.
+  if (path === "/thank-you" || path === "/nextsteps") return <NextSteps />
 
   // Staff check-in. Personal link only, noindex, not in the nav or sitemap.
   if (path === "/eod") return <Eod />

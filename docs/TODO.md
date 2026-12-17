@@ -27,7 +27,7 @@ which Iconic already pays for, rather than adding tools alongside it.
 |---|---|---|
 | A | **Enquiry form posts to GHL** | Today it goes to Web3Forms, which emails `contact@iconic.events` and nothing more. No contact record, no pipeline entry, no automated follow-up, and the qualifier answers are not stored anywhere searchable. `sendEnquiry` already posts JSON to a configurable endpoint, so this is a small change once there is a GHL form or webhook URL. Web3Forms then comes out entirely. |
 | B | **Booking calendar on `/nextsteps`** | Nobody can book a call on the site today. The calendar belongs after the qualifier, not before it, so only people who answered stage, timing and outcome ever see it. Needs the GHL calendar embed. |
-| C | **Conversion measurement** | `enquiry_submitted` already fires. A booking happens inside the GHL iframe, so a `call_booked` event may not reach the parent page; GHL's own reporting may have to cover it. Confirm when wiring. |
+| C | **Conversion measurement** | Enquiries now land on `/thank-you` with a full page load, and `enquiry_submitted` and `generate_lead` fire there once per real send (17 Dec 2026). Bots and refreshes count nothing. A booking happens inside the GHL iframe, so a `call_booked` event may not reach the parent page; GHL's own reporting may have to cover it. Confirm when wiring. |
 
 ## Decisions
 
@@ -217,7 +217,7 @@ For context on what is already done, so it does not get re-raised.
 - Six case study pages, prerendered, each with its own title, description and canonical.
 - `/case-studies` grid listing all 37 events. Six link through; the rest are listed and marked in progress, so no thin pages are published.
 - Enquiry form wired to Web3Forms, delivering to `contact@iconic.events`. It fails visibly rather than silently, including when the provider reports a soft failure inside a 200.
-- `/nextsteps` confirmation page, noindex.
+- `/thank-you` page after an enquiry (17 Dec 2026), noindex. Reached by a full page load so any URL-based conversion works without extra tag setup; the conversion events fire on that page only after a confirmed send, once, so a refresh, a bookmark or a bot does not count. Bots no longer reach the URL at all. `/nextsteps`, its first URL, still renders the same page.
 - Contact email corrected and moved to a role account. The footer shows a link to the form rather than a scrapeable address.
 - Deep links to `#contact` now land on the form. Previously a visitor arrived 16,000px above it.
 - Homepage title fixed. It still said "The Iconic Table" while the description described event production.
