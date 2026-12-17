@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import { responsive } from "../lib/img.js"
-import { GALLERY, NUMBERS } from "../content.js"
-import { CASE_STUDIES } from "../case-studies.js"
+import { CASE_STUDIES, galleryPool } from "../case-studies.js"
 import { claimEnquiryConversion } from "../lib/conversion.js"
 import SiteFooter from "./SiteFooter.jsx"
 import { REVIEWS, VideoReviews } from "./ReviewsPage.jsx"
@@ -16,8 +15,13 @@ import { REVIEWS, VideoReviews } from "./ReviewsPage.jsx"
    same ones /reviews carries, so a new one shows here once it is approved. It is also where the
    enquiry conversion is counted: see src/lib/conversion.js. */
 export default function NextSteps() {
-  const studies = CASE_STUDIES.slice(0, 3)
-  const frames = GALLERY.band.slice(0, 6)
+  // Only studies with a photo to show: a card with no cover reads as broken.
+  const cover = (study) => study.media.hero ?? study.media.band ?? study.media.resultLeft
+  const studies = CASE_STUDIES.filter(cover).slice(0, 3)
+  // The gallery pool takes a frame from each study in turn, so twelve frames
+  // span the work rather than one event. Covers used above are skipped.
+  const used = new Set(studies.map((study) => cover(study).src))
+  const frames = galleryPool().filter((frame) => !used.has(frame.src)).slice(0, 12)
 
   /* The conversion. Only a visit that follows a confirmed send carries the
      token, so a refresh, a bookmark or a bot counts nothing. Trigger on these
@@ -83,31 +87,8 @@ export default function NextSteps() {
             within 48 hours at the latest.
           </p>
           <p className="mt-4 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/70 sm:text-xl">
-            While you wait, here is who you just got in touch with.
+            While you wait, hear it from the people we have built rooms for.
           </p>
-        </div>
-      </section>
-
-      {/* who they wrote to: the homepage's figures, nothing new claimed */}
-      <section aria-labelledby="who" className="border-b border-bone/10 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-brass">Who you just wrote to</p>
-          <h2 id="who" className="mt-4 max-w-[22ch] font-serif text-4xl font-semibold leading-none sm:text-6xl">
-            You chose well.
-          </h2>
-          <p className="mt-6 max-w-[58ch] font-sans text-lg leading-relaxed text-bone/65">
-            An event production company in Miami and Las Vegas, engineering rooms since 2017 for founders,
-            brands and creators whose reputation rides on the result. Strategy, creative, production and the
-            night itself, under one line of authority.
-          </p>
-          <dl className="mt-12 grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-0">
-            {NUMBERS.map(({ value, label }, i) => (
-              <div key={label} className={`flex flex-col ${i > 0 ? "sm:border-l sm:border-brass/25 sm:pl-8" : ""}`}>
-                <dt className="mt-3 font-sans text-[11px] uppercase leading-snug tracking-[0.14em] text-bone/55">{label}</dt>
-                <dd className="order-first font-serif text-5xl font-semibold leading-none text-brass sm:text-7xl">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -159,25 +140,25 @@ export default function NextSteps() {
                 Read how the rooms were built.
               </h2>
             </div>
-            <a href="/#work" className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass hover:text-bone">
+            <a href="/case-studies" className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass hover:text-bone">
               All case studies →
             </a>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {studies.map((study) => {
-              const cover = study.media.hero ?? study.media.band ?? study.media.resultLeft
+              const image = cover(study)
               return (
                 <a
                   key={study.slug}
                   href={`/case-studies/${study.slug}`}
                   className="group relative min-h-[280px] overflow-hidden border border-bone/15"
                 >
-                  {cover && (
+                  {image && (
                     <img
-                      {...responsive(cover.src, "(min-width: 768px) 33vw, 90vw")}
+                      {...responsive(image.src, "(min-width: 768px) 33vw, 90vw")}
                       alt=""
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-onyx via-onyx/30 to-transparent" />
@@ -198,20 +179,21 @@ export default function NextSteps() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <h2 className="font-serif text-4xl font-semibold leading-none sm:text-6xl">From the room.</h2>
-            <a href="/#gallery" className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass hover:text-bone">
+            <h2 className="max-w-[22ch] font-serif text-4xl font-semibold leading-none sm:text-6xl">More images from our events.</h2>
+            <a href="/gallery" className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-brass hover:text-bone">
               Full gallery →
             </a>
           </div>
-          <div className="mt-9 grid gap-3 sm:grid-cols-3">
-            {frames.map((src, index) => (
-              <img
-                key={src}
-                {...responsive(src, "(min-width: 768px) 25vw, 60vw")}
-                alt={`Iconic Events production frame ${index + 1}`}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover grayscale transition duration-700 hover:grayscale-0"
-              />
+          <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {frames.map((frame) => (
+              <a key={frame.src} href={frame.href} className="group block overflow-hidden">
+                <img
+                  {...responsive(frame.src, "(min-width: 640px) 33vw, 50vw")}
+                  alt={frame.alt ?? `${frame.study}, produced by Iconic Events`}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </a>
             ))}
           </div>
         </div>
