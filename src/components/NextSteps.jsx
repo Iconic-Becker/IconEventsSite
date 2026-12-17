@@ -33,6 +33,15 @@ export default function NextSteps() {
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({ event: "enquiry_submitted" })
     window.dataLayer.push({ event: "generate_lead" })
+    /* The live GTM container (GTM-PS4743JW) fires its GA4 generate_lead tag
+       only on a trigger for "form_submit_success". That event used to come
+       from a Custom HTML tag watching #contact for the old on-page
+       confirmation text, which no longer exists, so no lead reached GA4.
+       Pushing it here, behind the same one-time token, restores the tag
+       without a container change. If the container later gets triggers on
+       generate_lead or enquiry_submitted directly, drop this line so a lead
+       is not counted twice. */
+    window.dataLayer.push({ event: "form_submit_success" })
   }, [])
 
   useEffect(() => {
