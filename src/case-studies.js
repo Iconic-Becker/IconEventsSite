@@ -65,7 +65,8 @@
                 made, used as the FAQ answer.
    details      { client, clientTitle, venue, city, region, year, dates }.
    media        hero, challenge, band, resultLeft, resultRight: {src, alt}
-                or null. gallery: array of {src, alt}, normally three.
+                or null. gallery: array of {src, alt}, normally three; an
+                optional position ("50% 10%") sets where a frame is cropped.
                 aftermovieUrl, testimonialUrl: YouTube or Vimeo watch links.
    testimonial  { quote, approved }. Renders only when approved is true.
    faqExtra     Optional [[q, a]] beyond the generated set.
@@ -316,7 +317,7 @@ export const CASE_STUDIES = [
         { src: "/images/gallery/creatorhub-live/25.webp", alt: "The front rows on their feet, laughing and filming, badges on at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/10.webp", alt: "The painted Lamborghini head on, orange streaks across the hood at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/13.webp", alt: "A speaker in red presenting in front of the green hedge wall and oversized logos at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
-        { src: "/images/gallery/creatorhub-live/21.webp", alt: "A host in a red velvet jacket pointing skyward in front of the hedge wall at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/21.webp", alt: "A host in a red velvet jacket pointing skyward in front of the hedge wall at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida", position: "50% 10%" },
       ],
       aftermovieUrl: null,
       testimonialUrl: null,
