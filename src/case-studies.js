@@ -299,18 +299,18 @@ export const CASE_STUDIES = [
     },
     media: {
       // TODO(collect): aftermovie and testimonial links to come from Iconic.
-      hero: { src: "/images/gallery/creatorhub-live/05.webp", alt: "A packed ballroom floor at the networking mixer, attendees filming and dancing under pink and gold light at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
-      challenge: { src: "/images/gallery/creatorhub-live/06.webp", alt: "Attendees at round tables in the darkened main ballroom, watching the stage at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
-      band: { src: "/images/gallery/creatorhub-live/20.webp", alt: "Four speakers on stage, fists raised, with a crowd holding up phone lights behind them at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      hero: { src: "/images/gallery/creatorhub-live/12.webp", alt: "The host on the mixer stage, mic in hand and arm raised, the crowd lit blue below at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      challenge: { src: "/images/gallery/creatorhub-live/17.webp", alt: "Four panelists in conversation on the stage sofa, with a pink rug and plants at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      band: { src: "/images/gallery/creatorhub-live/15.webp", alt: "Shelby Sapp in red on the hedge wall stage, seen over the audience at their tables at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
       resultLeft: { src: "/images/gallery/creatorhub-live/11.webp", alt: "The Lamborghini mid painting inside its plastic enclosure, orange paint across the bodywork, attendees watching through the sheeting at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
       resultRight: { src: "/images/gallery/creatorhub-live/02.webp", alt: "A performer on the mixer stage beside the DJ booth, the crowd below with phones in the air at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
       gallery: [
         { src: "/images/gallery/creatorhub-live/24.webp", alt: "Neon CHL letters in blue, yellow and red in front of the hedge wall stage at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
-        { src: "/images/gallery/creatorhub-live/15.webp", alt: "A keynote on the hedge wall stage, seen over the audience at their tables at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/20.webp", alt: "Four speakers on stage, fists raised, with a crowd holding up phone lights behind them at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/01.webp", alt: "The crowd with hands in the air at the networking mixer, the DJ booth lit in purple at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/03.webp", alt: "Attendees singing along in blue haze at the mixer, phones raised at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/09.webp", alt: "The Lamborghini after the live painting, orange splatter over a grey body, parked on the drop sheet at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
-        { src: "/images/gallery/creatorhub-live/17.webp", alt: "Four panelists in conversation on the stage sofa, with a pink rug and plants at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/05.webp", alt: "A packed ballroom floor at the networking mixer, attendees filming and dancing under pink and gold light at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/19.webp", alt: "A speaker lit from behind on the main stage, the audience in silhouette at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/22.webp", alt: "A standing crowd filming the stage, in front of the blue, yellow and orange play button backdrop at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
         { src: "/images/gallery/creatorhub-live/25.webp", alt: "The front rows on their feet, laughing and filming, badges on at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
