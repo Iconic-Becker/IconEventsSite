@@ -44,6 +44,64 @@ badges or a plan unless it says otherwise.
 - Photos: about 2,800, for a gallery.
 - Some on site problems are in the debrief; not page material.
 
+## Rachel's research (2026-12-21)
+
+From all nine Limitless calls in Fathom (Mar 17 to Jun 23, 2026; Gil is
+spelled "Gill" there), the A31 Drive files, the event tracker and the
+#a31-limitless-iconic-becker channel. Publishable facts only: ticket
+prices, offer prices, sponsor dollars and ticket sales are left out on
+purpose (money), as are on site deals (client revenue).
+
+- Serial A31. Their second event, after one "last year in Tampa".
+- Brief (Mar 17): Gil framed it as retention, "if we could break even,
+  it's a huge retention play for us". A cost carried over from last
+  year's offer, which gave "two VIPs to each person". Gil, same call:
+  "we got our ROI on you already" (quote: permission needed).
+- Theme "Build a Sellable Agency", chosen May 13. Gil: "an agency that
+  doesn't require you"; Icon: the promise is going "from unsellable to
+  ... sellable". "Chaos to Limitless" was Icon's framing (Jun 8).
+- Hard: selling seats (target 200 to 300; 47 sold by Apr 21, 105 by May
+  26; Gil: "we're obviously falling short"); finding the Thursday
+  mastermind venue (Fontainebleau pending on Mar 31, a lounge or Durango
+  suite as backup); free VIP seats promised the year before.
+- Decisions on record: weekly check-ins (Dave at the debrief: "I'm gonna
+  miss our calls every week"); pitch coaching, from a value stack to a
+  problem and solution structure (May 13), cutting slides "down by like
+  70%" (Jun 8); scripts finished by May 26 and moved into the deck;
+  Encore AV deal reviewed by Icon's AV contact (Mar 17); sponsors kept
+  out of the slot after lunch, "that's going to be the slow spot" (May
+  26), so they come back next year. Why the Durango, the Fontainebleau
+  penthouse and the Wax Rabbit buyout: not in any source. Icon on the
+  Inner Circle ticket: "an entire exclusive day with Dave and Gill".
+- Nearly broke (debrief): an AV dry run straight after the Inner Circle
+  day, a 15 to 20 minute late start (Dave: rehearsals "need to be 48
+  hours before"); an unplanned Saturday night (a bus to the
+  Fontainebleau, no plan); the checkout QR code pointed at the wrong page
+  and was switched, with many card declines, fixed on Sunday (Dave: "I
+  don't think we lost any deals"). Which to frame as challenges
+  overcome: Icon's call.
+- Right for (closest on record): Dave said newer agency owners found some
+  content "too far advanced"; the ideal mix is about half existing
+  students, half outside attendees; Icon suggested 80 and 80.
+- Went right (debrief): "the room was packed" and "a lot more women in
+  the room than we did last year" (Mary); AV "Best Money Spent" (Mary);
+  about 30% of the audience female against about 5% at the first event
+  (Dave, estimate); "aesthetically, everything looked very, like,
+  amazing" (Dave); the only complaint was a cold room.
+- Steal This, Icon's own words (May 26): "if you know that you've sold
+  120 tickets, put a seating in the room for 110." Mary at the debrief:
+  the room was packed and they were adding tables and chairs.
+- Facts: the Thursday was the "Limitless Inner Circle Mastermind", the
+  main event "Limitless Agency Live"; no source calls it a conference.
+  Tracker: 153 tickets sold (GA 103, VIP 30, Inner Circle 20); attended
+  column empty; Dave guessed "180-ish" including staff. Dates: the
+  playbook says June 11 to 14, 2026 (Thursday Inner Circle, Friday and
+  Saturday event days, Sunday activities). Titles: not found. Cost saved:
+  none on record. 2027 Fort Lauderdale: discussed, not booked. Photos:
+  about 2,800 mentioned, no gallery or folder found. Gil's "from 300
+  slides to 24. I want to kiss you and kill you at the same time" is a
+  Slack message of Jun 9; no permission on record.
+
 ## Q1. What did they come to you with?
 
 ## Q2. What made this one hard?
