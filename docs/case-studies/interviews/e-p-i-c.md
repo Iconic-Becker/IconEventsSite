@@ -1,5 +1,8 @@
 # E.P.I.C
 
+**Icon confirmed 2026-12-22: E.P.I.C was our own event, held at Kaaba Luum in Tulum, not a client event.**
+
+
 ## Fathom research (spreadsheet, 2026-12-22)
 
 From the Fathom robot's case study research spreadsheet. Money, links,

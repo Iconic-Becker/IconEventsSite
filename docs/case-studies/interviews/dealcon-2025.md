@@ -1,5 +1,8 @@
 # DealCon 2025 (SEPARATE edition from DealCon M144, Feb 8 to 11, 2026)
 
+**Not ours (Icon, 2026-12-22): "2025 was not ours". Removed from the site's event list; no page was ever published.**
+
+
 ## Fathom research (spreadsheet, 2026-12-22)
 
 From the Fathom robot's case study research spreadsheet. Money, links,

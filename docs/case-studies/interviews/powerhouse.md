@@ -1,5 +1,8 @@
 # Powerhouse
 
+**Icon confirmed 2026-12-22: PowerHouse ran March 9 to 11, 2023 in Denver.**
+
+
 ## Fathom research (spreadsheet, 2026-12-22)
 
 From the Fathom robot's case study research spreadsheet. Money, links,
