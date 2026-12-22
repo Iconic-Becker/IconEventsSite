@@ -1,5 +1,8 @@
 # Behavior Pilot
 
+**Icon confirmed 2026-12-22: Behavior Pilot (M73) ran in 2022. The Feb 2023 London event is M82, HMS Belfast.**
+
+
 ## Fathom research (spreadsheet, 2026-12-22)
 
 From the Fathom robot's case study research spreadsheet. Money, links,
