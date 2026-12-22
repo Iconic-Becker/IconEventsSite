@@ -189,3 +189,82 @@ left as a gap and the headline has no number yet.
 - Aftermovie:
 - Testimonial video:
 - Photo folder / photographer / usage rights:
+
+## Fathom research (spreadsheet, 2026-12-22)
+
+From the Fathom robot's case study research spreadsheet. Money, links,
+emails and Slack IDs are removed for this public repo; the original
+spreadsheet stays with Icon. Verbatim lines are as the robot quoted them.
+
+### Serial
+
+M181
+
+### 1. What the client came with, and what was riding on it
+
+Live flagship conference for Decentralized Masters members and plus-ones with on-site upsells ("money talks") and on-stage marketing video capture: "in the schedule in the main ballroom during the DM event, we need to find two 1-hour slots, where I will be on stage with a team member each time (doc and tyler respectively) and a DM member. We will be recording a video, with slides. These are marketing videos that we need to produce" (Tan Gera, Slack #m181-dml-vegas, 2026-11-09 06:18 PM COT). Stakes if it flopped in client's words: not found.
+
+### 2. What made it hard
+
+1) High Bellagio F&B minimum (~[amount] payment due) & 27% Vegas service fee + union AV rules (Iconic Becker, 2026-10-09, 13:30, [link]
+2) Bellagio payment blocker pausing floor plan/dining planning until 50% wire + 50% CC received (Janina Asprilla, 2026-10-23, 01:27, [link]
+3) Headcount fluctuation (296 vs 311 on Oct 23 call) requiring rapid material updates (Fathom summary, 2026-10-23, [link]
+
+### 3. Decisions and why
+
+1) Private "money talk" upsell lounges hidden behind booths: "this is for what we call the money talks. So, all these plus ones or current attendees are general admission. On-site, we'll have people who would be able to upsell them. And to do that, we want to be able to have a more isolated talk with them, and we'll have our reps handling that, and we want to be able to work them in a more comfortable setting, because last time in Miami, we did it, but it was at the table in the corner, so it was visible to everybody, and there was a lot of noise whenever someone was speaking on stage, the rep would have to go in the hallway to talk about this, and it was not ideal, so if we can have these little areas set up, that would be great, and the way I see it, the simplest way we can do it is behind the booth, so we'd have the display kind of hiding it, and it's just, you know, have more enhanced seating than just, you know, a little chair and a corner table." (Esmael Mourtaza, M181- DML VEGAS, 2026-10-23, 09:34, [link]
+
+2) Multi-venue Las Vegas arc: Bellagio Grand Patio Welcome Cocktail & Casino Royale Opening Gala (custom roulette table) on Fri Nov 13; Sat Nov 14 night party at AREA15 Altair Lounge; Sun Nov 15 Platinum event at Legacy Club, Circa (~100 guests) (Playbook & Master ROS).
+
+### 4. What nearly broke, and how the team handled it
+
+1) Bellagio paused planning pending 50% wire / 50% credit card split payment on Oct 23; resolved by pushing wire same day and securing CC link (M181- DML VEGAS, 2026-10-23, [link]
+2) Post-event recording render crash on Nov 19 resolved by overnight re-render and delivered Nov 20 (Icon, Slack #m181-dml-vegas, 2026-11-19 06:49 PM COT).
+
+### 5. Who it is right for, and wrong for
+
+not found explicitly in verbatim transcript quotes.
+
+### 6. What went right
+
+"Hey <!channel> thank you and congrats for the wonderful week of events, the feedback has been great all round." (Tan Gera, Slack #m181-dml-vegas, 2026-11-17 12:05 PM COT)
+
+### Idea other hosts could steal
+
+Build private, comfortable "money talk" upsell lounges tucked behind booth displays with couches/small tables so sales reps don't have to drag prospects into noisy hallways or conduct high-ticket closes in plain sight of the crowd (Esmael Mourtaza, 2026-10-23, 09:34, [link]
+
+### Final attendance or highest headcount
+
+Tracker lists 306 bodies; Oct 23 call stated 296 (down from 311); AREA15 Saturday night planned ~350 including 35 to 40 staff (M181- DML VEGAS, 2026-10-23, [link] Tracker). Final check-in count: not found.
+
+### Dates, venue and city
+
+Nov 13 to 15, 2026 (Fri Nov 13 load-in, Welcome Cocktail & Opening Gala; Sat Nov 14 & Sun Nov 15 main sessions; Sat night AREA15; Sun Platinum event; Mon Nov 16 load-out). Venues: Bellagio (3600 S Las Vegas Blvd, Tower Ballroom 1 to 8 & Raphael 1), AREA15 Altair Lounge, and Legacy Club at Circa ,  Las Vegas, NV.
+
+### Client name, title and company
+
+Tanuj (Tan) Gera, Co-Founder & CEO, and Salim Elhila, Co-Founder, DM Intelligence LLC (Decentralized Masters). Confirm exact printed titles with client.
+
+### Our scope vs the client's team
+
+Iconic/KLEVR managed Bellagio and AREA15 contracts/BEOs, off-site printing, AV coordination (non-union Arizona team), badges/ribbons, lounge/gala setup, and full content team (2 videographers, 1 photographer); Decentralized Masters team (Tan, Salim, Dziugas Butkus, Rami Al-Sabeq, Esmael Mourtaza, Janina Asprilla) ran ticket sales, ROS/content, speakers, and on-site upsell reps.
+
+### Cost saved, before and after
+
+1) Shoulder rooms removed (eliminating attrition exposure, Oct 17 Playbook call log); 2) Off-site printing at ~1/4 of Bellagio's print cost (Oct 23 Playbook call log); 3) Room rental waived for all contracted Bellagio space; 4) Trucking AV from Arizona to avoid Las Vegas union AV rates (2026-10-09, [link] Exact before/after dollar totals: not found.
+
+### Photo and video
+
+DML Day 4 & Day 5 recordings posted by Icon in Slack #m181-dml-vegas on 2026-11-20: [link] Hector Media Index sheet: 1nQOANiEwv3uklO5rP0X0kv40zA0mv7FN2gtKggpK3o8. Braeden Almas (Almas Creative) filmed Tan & Salim personally. Aftermovie link: not found.
+
+### Client quote (ask permission before publishing)
+
+"Hey <!channel> thank you and congrats for the wonderful week of events, the feedback has been great all round." (Tan Gera, Slack #m181-dml-vegas, 2026-11-17 12:05 PM COT ,  ask permission before publishing).
+
+### Conflicts and notes
+
+Shared M181 serial/channel with The Inflection Club. Note Nov 22 Slack message from Tan requesting book signing photos/videos and a separate folder of individual photos of him and Salim.
+
+### Sources
+
+12 Fathom calls; other sources: Slack #m181-dml-vegas , Google Drive folder M181 - DML VEGAS ([link] M181 Playbook ([link] Master ROS ([link] Tracker ([link] Prior lead file an internal dossier (verified against primary sources)

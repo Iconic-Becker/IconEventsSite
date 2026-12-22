@@ -664,6 +664,82 @@ export const CASE_STUDIES = [
     ],
   },
 
+  // Source: docs/case-studies/interviews/agency-founders-dubai.md: the Fathom
+  // research spreadsheet (2026-12-22) and the Grok dossier. Attendance is the
+  // tracker's 176 (Icon). Draft: stakes, the whys and Steal This await Icon.
+  {
+    slug: "agency-founders-dubai",
+    name: "Agency Founders Dubai 2026",
+    format: "Summit",
+    headline: "How Agency Founders Took 176 Agency Owners to the Burj Khalifa, From a Dinner on the 122nd Floor to a Yacht on the Gulf",
+    cta: "Want to take your community somewhere they have never been?",
+    summary:
+      "Agency Founders is Eddie Maalouf's educational summit for agency owners, and for 2026 BAD Marketing took it to Dubai. We ran five days at the Armani Hotel inside the Burj Khalifa: a VIP dinner on the 122nd floor, VIP sessions, two general days, and a closing day on a yacht. Dubai asks more of an event than anywhere else, from government permits to customs, and we cleared every one of them. 176 people, almost all agency owners, made the trip.",
+    challenge: [
+      "Agency Founders is Eddie Maalouf's educational summit for agency owners, run by BAD Marketing with Terry Maalouf leading the experience design. For 2026 they wanted it in Dubai, and they wanted the room to be agency owners only: no staff filling seats, between 150 and 200 of the right people.",
+      "Dubai is stricter about events than almost anywhere. Nothing happens without government approval, including a permit for every paid member of staff, and every shipment has to clear customs. The dates had to miss Ramadan, shirt sizes and dietary needs had not been collected when tickets were sold, and with every seat sold the room was at its limit.",
+    ],
+    approach: [
+      "Held the summit at the Armani Hotel Dubai, inside the Burj Khalifa, with the dates set for early February to stay clear of Ramadan.",
+      "Built five days around the VIPs: an opening dinner as a full buyout of Atmosphere on the 122nd floor of the Burj Khalifa, a VIP day of sessions and a mixer, two general days with dinners, and a closing VIP day on a yacht.",
+      "Seated general attendees schoolroom style with the VIPs at round tables in front, about 60 of them, and planned the seating to the last chair.",
+      "Took every Dubai government approval on ourselves, from the event permit to the permits for each member of staff.",
+      "Gave the speakers custom black and gold hookahs, and shipped the gifts for American speakers straight from the maker to their homes, so nothing had to clear Dubai customs.",
+      "Negotiated the use of the screens, sound and engineer the hotel had installed in the ballroom after the contract was signed.",
+    ],
+    challengesOvercome: [
+      "The Dubai government approved the event five days before it opened, after every document, permit and passport had been filed and checked.",
+      "Days before the event the badge shipment went astray and our flights to Dubai were rerouted. The badges were redirected and arrived on time, and the team still landed in time to finalise every last detail.",
+    ],
+    scope: [
+      ["Venue", "The Armani Hotel Dubai in the Burj Khalifa."],
+      ["Permits", "Dubai government event approval and permits for every member of staff."],
+      ["Dining", "A full buyout of Atmosphere on the 122nd floor, and the dinners on the general days."],
+      ["Seating", "Schoolroom style with VIP round tables in front."],
+      ["AV", "The ballroom's newly installed screens, sound and engineer, negotiated into the deal."],
+      ["Gifts", "Custom hookahs for the speakers, shipped direct to the American speakers."],
+      ["Logistics", "Badges, lanyards, swag and the VIP yacht day."],
+      ["On site", "Execution across all five days."],
+    ],
+    metrics: { attendance: "176", productionDays: null, costSaved: null },
+    highlights: [
+      ["176", "Attendees"],
+      ["122nd", "Floor of the Burj Khalifa"],
+      ["5", "Days in Dubai"],
+    ],
+    results: [
+      "A phenomenal end to the Agency Founders chapter. Terry's attention to the experience showed in every detail, and our photographer turned edits around within the hour, so attendees saw the day while they were still living it.",
+    ],
+    rightFor: "Agency owners who want to be in a room of other agency owners. Agency Founders works because the room is vetted: it is not a place to bring your team.",
+    stealThis: [
+      "Ship international speaker gifts straight from the maker to each speaker's home. Nothing has to clear customs where the event is held, and nobody has to carry a gift home on the plane.",
+    ],
+    details: {
+      client: "Eddie Maalouf",
+      clientTitle: "CEO, BAD Marketing",
+      venue: "Armani Hotel Dubai, Burj Khalifa",
+      city: "Dubai",
+      region: "UAE",
+      year: "2026",
+      dates: "February 2 to 6, 2026",
+    },
+    media: {
+      // TODO(collect): photos. Victor Moreira shot the event; the full size
+      // files are in the M130 Drive folder, too large to pull from here.
+      hero: null,
+      challenge: null,
+      band: null,
+      resultLeft: null,
+      resultRight: null,
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, produced Agency Founders Dubai 2026 for Eddie Maalouf of BAD Marketing at the Armani Hotel Dubai in the Burj Khalifa, Dubai, UAE from February 2 to 6, 2026, delivering Dubai government permits, a VIP dinner on the 122nd floor, a VIP yacht day and on site execution for 176 attendees.",
+  },
+
   // Source: docs/case-studies/interviews/bad-takeover-2026.md, Icon's answer
   // of 2026-11-22. Not to be confused with Bad After Dark (January 2024).
   // Attendance is the highest count on record (the AREA15 planning call).
@@ -1819,7 +1895,7 @@ export const EVENT_INDEX = [
   { slug: "commas-air-traffic", name: "Commas Air Traffic", client: "Commas", when: "2026-09", location: "Las Vegas, NV", venue: "AREA15", size: "400", full: true },
   { slug: "bad-takeover-2026", name: "Bad Takeover 2026", client: "Eddie Maalouf", when: "2026-09", location: "Las Vegas, NV", venue: "AREA15", size: "1,000", full: true },
   { slug: "bad-after-dark", name: "Bad After Dark", client: "Eddie Maalouf", when: "2024-01", location: null, venue: null, size: null, full: true },
-  { slug: "agency-founders-dubai", name: "Agency Founders Dubai", client: "Eddie Maalouf", when: "2026", location: "Dubai, UAE", venue: null, size: null, full: false },
+  { slug: "agency-founders-dubai", name: "Agency Founders Dubai 2026", client: "Eddie Maalouf", when: "2026-02", location: "Dubai, UAE", venue: "Armani Hotel Dubai", size: "176", full: true },
   { slug: "maxxed-out-summit", name: "Maxxed Out Summit", client: "Max Willett", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "her-last-call", name: "Her Last Call", client: "Alexis Mai", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "pimcon-2025", name: "PimCon 2025", client: "Rankings.io", when: "2025", location: null, venue: null, size: null, full: false },
