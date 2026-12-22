@@ -671,10 +671,10 @@ export const CASE_STUDIES = [
     slug: "inflection-club-2026",
     name: "The Inflection Club, Las Vegas 2026",
     format: "Inner circle day",
-    headline: "How Decentralized Masters Gave Its Inflection Club Two Private Days in Vegas Before the Main Event, Ending in a Black Tie Dinner Beside the Bellagio Fountains",
+    headline: "How Decentralized Masters Gave Its Inflection Club Two Private Days in Vegas Before the Main Event, From a 007 Black Tie Dinner to a Private Table Beside the Bellagio Fountains",
     cta: "Want an inner circle day your top members never forget?",
     summary:
-      "Decentralized Masters launched the Inflection Club at their first live event in Miami, and every event since has a community element built in. Before Decentralized Masters Live in Las Vegas, Tan Gera and the club's presidents, Maxwell Nee and Vanessa Braun, wanted their members to have a private, high quality experience of their own. We gave the club two days at the Bellagio during Formula One week: sessions, a dinner on the Grand Patio, and a black tie, 007 themed dinner for the presidential members beside the Bellagio fountains. 67 members and guests came.",
+      "Decentralized Masters launched the Inflection Club at their first live event in Miami, and every event since has a community element built in. Before Decentralized Masters Live in Las Vegas, Tan Gera and the club's presidents, Maxwell Nee and Vanessa Braun, wanted their members to have a private, high quality experience of their own. We gave the club two days at the Bellagio during Formula One week: sessions, a black tie, 007 themed dinner on the Grand Patio, and a private dinner for the presidential members at Lago, beside the Bellagio fountains. 67 members and guests came.",
     challenge: [
       "We produced Decentralized Masters Live in Miami earlier in the year, and the Inflection Club was launched there, as part of the offer. The Decentralized Masters events are built around community, so every one of them has a community element inside it. We help with the masterminds, and with the community events around them.",
       "For Las Vegas, Tan Gera, co-founder and CEO of Decentralized Masters, and the club's presidents, Maxwell Nee and Vanessa Braun, wanted the club to have an independent, great experience of its own: private and high quality, before the main event kicked off.",
@@ -683,8 +683,8 @@ export const CASE_STUDIES = [
     approach: [
       "Held the club's two days at the Bellagio, ahead of Decentralized Masters Live, so members had the hotel and each other to themselves before the main event began.",
       "Kept the dinners on property. In Formula One week, coordinating Ubers and drivers would have been too hard for members, and leaving the property would have broken the experience. The Bellagio is a beautiful property, so we converted space it already had into something usable.",
-      "Turned the Grand Patio into the club's dinner, instead of booking an outside restaurant.",
-      "Made the dinner for the presidential members, the highest tier of the club, black tie with a 007 theme. We were in Vegas, it is fun, and it looks really good.",
+      "Turned the Grand Patio into the club's dinner instead of booking an outside restaurant, and made it black tie with a 007 theme. We were in Vegas, it is fun, and it looks really good.",
+      "Gave the presidential members, the highest tier of the club, a private dinner of their own at Lago, on the balcony beside the Bellagio fountains.",
       "Gave club members their own badge colour for the main event, so they stood out across the bigger room.",
       "Brought the AV in from out of state rather than through the union system, and set the session room with two screens so it read well from every seat.",
     ],
@@ -694,7 +694,7 @@ export const CASE_STUDIES = [
     ],
     scope: [
       ["Venue", "The Bellagio, its session room and dining spaces, in Formula One week."],
-      ["Dinners", "The club dinner on the Grand Patio and the black tie 007 dinner for the presidential members."],
+      ["Dinners", "The black tie 007 club dinner on the Grand Patio, and the presidential members' private dinner at Lago."],
       ["AV", "AV brought in from out of state, with two screens in the session room."],
       ["Badges", "Club members' own badge colour for the main event."],
       ["Content", "Session recordings and a recap video for the club."],
@@ -706,7 +706,7 @@ export const CASE_STUDIES = [
       ["007", "Black tie dinner theme"],
     ],
     results: [
-      "More than anything, the club got community connection. The sessions were well done and we captured them, but the moment members talked about afterwards was the dinner: a private balcony dinner beside the Bellagio fountains, something they had never experienced before, to celebrate the presidential members.",
+      "More than anything, the club got community connection. The sessions were well done and we captured them, but the moment members talked about afterwards was the presidential dinner: a private balcony dinner at Lago, beside the Bellagio fountains, something they had never experienced before, to celebrate the presidential members.",
       "Members came into Decentralized Masters Live already connected, and Decentralized Masters engaged us for the next Inflection Club.",
     ],
     rightFor: "Anyone running an event with two groups of people: standard attendees and an inner circle. A day ahead of the event just for the inner circle is always a huge draw. It makes those members feel exclusive and gives them a sense of camaraderie before the main event begins. We did the same at Agency Founders in Dubai.",
@@ -735,7 +735,7 @@ export const CASE_STUDIES = [
     },
     testimonial: { quote: null, approved: false },
     citation:
-      "Iconic Events, a Florida based event production and coordination company, produced The Inflection Club's two private days for Decentralized Masters at the Bellagio in Las Vegas, Nevada on November 11 and 12, 2026, ahead of Decentralized Masters Live, delivering the venue, a dinner on the Grand Patio, a black tie 007 dinner beside the Bellagio fountains and AV for 67 members and guests.",
+      "Iconic Events, a Florida based event production and coordination company, produced The Inflection Club's two private days for Decentralized Masters at the Bellagio in Las Vegas, Nevada on November 11 and 12, 2026, ahead of Decentralized Masters Live, delivering the venue, a black tie 007 dinner on the Grand Patio, a private dinner at Lago beside the Bellagio fountains and AV for 67 members and guests.",
   },
 
   // Source: docs/case-studies/interviews/agency-founders-dubai.md: the Fathom
