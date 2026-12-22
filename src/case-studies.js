@@ -725,13 +725,13 @@ export const CASE_STUDIES = [
       dates: "February 2 to 6, 2026",
     },
     media: {
-      // TODO(collect): photos. Victor Moreira shot the event; the full size
-      // files are in the M130 Drive folder, too large to pull from here.
-      hero: null,
-      challenge: null,
+      // Four photos from Icon, 2026-12-22. TODO(collect): replace or add to
+      // these later from Victor Moreira's full set in the M130 Drive folder.
+      hero: { src: "/images/gallery/agency-founders-dubai/01.webp", alt: "The Agency Founders dinner set in the ballroom of the Armani Hotel Dubai: long black tables lit down the middle, gold, black and white balloons overhead and the AF logo on stage" },
+      challenge: { src: "/images/gallery/agency-founders-dubai/02.webp", alt: "A violinist in a sequinned gown on a round stage under a spotlight and a cloud of gold, black and white balloons at Agency Founders Dubai 2026" },
       band: null,
-      resultLeft: null,
-      resultRight: null,
+      resultLeft: { src: "/images/gallery/agency-founders-dubai/03.webp", alt: "Two Agency Founders attendees laughing together over dinner in Dubai" },
+      resultRight: { src: "/images/gallery/agency-founders-dubai/04.webp", alt: "Agency owners seated along the long tables at the Agency Founders dinner, with the violinist playing in front of the stage at the Armani Hotel Dubai" },
       gallery: [],
       aftermovieUrl: null,
       testimonialUrl: null,

@@ -788,5 +788,61 @@
     960
    ]
   ]
+ },
+ "/images/gallery/agency-founders-dubai/01.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/agency-founders-dubai/01-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/agency-founders-dubai/01-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/agency-founders-dubai/02.webp": {
+  "w": 1283,
+  "h": 1920,
+  "set": [
+   [
+    "/images/gallery/agency-founders-dubai/02-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/agency-founders-dubai/02-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/agency-founders-dubai/03.webp": {
+  "w": 1283,
+  "h": 1920,
+  "set": [
+   [
+    "/images/gallery/agency-founders-dubai/03-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/agency-founders-dubai/03-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/agency-founders-dubai/04.webp": {
+  "w": 1283,
+  "h": 1920,
+  "set": [
+   [
+    "/images/gallery/agency-founders-dubai/04-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/agency-founders-dubai/04-960.webp",
+    960
+   ]
+  ]
  }
 }
