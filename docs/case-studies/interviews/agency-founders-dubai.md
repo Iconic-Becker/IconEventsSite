@@ -234,3 +234,16 @@ not found (no direct client praise quote from Eddie or Terry in Fathom or Slack 
 ### Sources
 
 12 Fathom calls; other sources: Slack #m130-agency-founders , Google Drive folder M130 Agency Founders Dubai ([link] Google Drive folder M130 - AGENCY FOUNDERS ([link] Google Doc Speaker Notes Compressed ([link] Google Sheet AF 2026 Ticket Tracker (Shared) ([link] Google Doc Agency Founders 2026 Schedule ([link] Prior lead file an internal dossier (verified against primary sources)
+
+## Icon's answers (2026-12-22)
+
+> 2. skip that one
+> 3. yeah speaker gifts
+> 4. maalouf
+> 5. agency owners who want to PUSH THE NOUNDARY of whats possible
+> 6. give me a link
+
+No stakes line (Q1 unanswered). No cost saved on the page. Steal This:
+the speaker gifts shipped direct. Terry Maalouf. Right for: agency owners
+who want to push the boundary of what is possible. Photos to come.
+

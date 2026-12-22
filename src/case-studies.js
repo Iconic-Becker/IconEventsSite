@@ -666,7 +666,8 @@ export const CASE_STUDIES = [
 
   // Source: docs/case-studies/interviews/agency-founders-dubai.md: the Fathom
   // research spreadsheet (2026-12-22) and the Grok dossier. Attendance is the
-  // tracker's 176 (Icon). Draft: stakes, the whys and Steal This await Icon.
+  // tracker's 176 (Icon). Icon, 2026-12-22: no stakes line, no cost saved,
+  // Steal This is the speaker gifts, Terry is Maalouf.
   {
     slug: "agency-founders-dubai",
     name: "Agency Founders Dubai 2026",
@@ -710,7 +711,7 @@ export const CASE_STUDIES = [
     results: [
       "A phenomenal end to the Agency Founders chapter. Terry's attention to the experience showed in every detail, and our photographer turned edits around within the hour, so attendees saw the day while they were still living it.",
     ],
-    rightFor: "Agency owners who want to be in a room of other agency owners. Agency Founders works because the room is vetted: it is not a place to bring your team.",
+    rightFor: "Agency owners who want to push the boundary of what is possible. The room is vetted, agency owners only, so it is not a place to bring your team.",
     stealThis: [
       "Ship international speaker gifts straight from the maker to each speaker's home. Nothing has to clear customs where the event is held, and nobody has to carry a gift home on the plane.",
     ],
