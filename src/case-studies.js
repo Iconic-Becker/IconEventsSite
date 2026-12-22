@@ -664,6 +664,80 @@ export const CASE_STUDIES = [
     ],
   },
 
+  // Source: docs/case-studies/interviews/inflection-club-2026.md: the Fathom
+  // research (2026-12-22) and Icon's recap of 2026-12-22. Its own event at
+  // Icon's call; DML Vegas is a separate page. No client quote (Icon).
+  {
+    slug: "inflection-club-2026",
+    name: "The Inflection Club, Las Vegas 2026",
+    format: "Inner circle day",
+    headline: "How Decentralized Masters Gave Its Inflection Club Two Private Days in Vegas Before the Main Event, Ending in a Black Tie Dinner Beside the Bellagio Fountains",
+    cta: "Want an inner circle day your top members never forget?",
+    summary:
+      "Decentralized Masters launched the Inflection Club at their first live event in Miami, and every event since has a community element built in. Before Decentralized Masters Live in Las Vegas, Tan Gera and the club's presidents, Maxwell Nee and Vanessa Braun, wanted their members to have a private, high quality experience of their own. We gave the club two days at the Bellagio during Formula One week: sessions, a dinner on the Grand Patio, and a black tie, 007 themed dinner for the presidential members beside the Bellagio fountains. 67 members and guests came.",
+    challenge: [
+      "We produced Decentralized Masters Live in Miami earlier in the year, and the Inflection Club was launched there, as part of the offer. The Decentralized Masters events are built around community, so every one of them has a community element inside it. We help with the masterminds, and with the community events around them.",
+      "For Las Vegas, Tan Gera, co-founder and CEO of Decentralized Masters, and the club's presidents, Maxwell Nee and Vanessa Braun, wanted the club to have an independent, great experience of its own: private and high quality, before the main event kicked off.",
+      "The hard part was Vegas. Formula One week makes availability and options very hard to find, and union rules add three extra steps to everything.",
+    ],
+    approach: [
+      "Held the club's two days at the Bellagio, ahead of Decentralized Masters Live, so members had the hotel and each other to themselves before the main event began.",
+      "Kept the dinners on property. In Formula One week, coordinating Ubers and drivers would have been too hard for members, and leaving the property would have broken the experience. The Bellagio is a beautiful property, so we converted space it already had into something usable.",
+      "Turned the Grand Patio into the club's dinner, instead of booking an outside restaurant.",
+      "Made the dinner for the presidential members, the highest tier of the club, black tie with a 007 theme. We were in Vegas, it is fun, and it looks really good.",
+      "Gave club members their own badge colour for the main event, so they stood out across the bigger room.",
+      "Brought the AV in from out of state rather than through the union system, and set the session room with two screens so it read well from every seat.",
+    ],
+    challengesOvercome: [
+      "Getting in, setting up and working around the Bellagio's schedule during Formula One week was hard, and the hotel was not as responsive as we wanted in the run up. We worked around it, and nothing broke.",
+      "A computer crashed halfway through rendering the session recordings after the event. All the footage was safe: we restarted the edit overnight and delivered the recordings the next day.",
+    ],
+    scope: [
+      ["Venue", "The Bellagio, its session room and dining spaces, in Formula One week."],
+      ["Dinners", "The club dinner on the Grand Patio and the black tie 007 dinner for the presidential members."],
+      ["AV", "AV brought in from out of state, with two screens in the session room."],
+      ["Badges", "Club members' own badge colour for the main event."],
+      ["Content", "Session recordings and a recap video for the club."],
+    ],
+    metrics: { attendance: "67", productionDays: null, costSaved: null },
+    highlights: [
+      ["67", "Members and guests"],
+      ["2", "Private days before the main event"],
+      ["007", "Black tie dinner theme"],
+    ],
+    results: [
+      "More than anything, the club got community connection. The sessions were well done and we captured them, but the moment members talked about afterwards was the dinner: a private balcony dinner beside the Bellagio fountains, something they had never experienced before, to celebrate the presidential members.",
+      "Members came into Decentralized Masters Live already connected, and Decentralized Masters engaged us for the next Inflection Club.",
+    ],
+    rightFor: "Anyone running an event with two groups of people: standard attendees and an inner circle. A day ahead of the event just for the inner circle is always a huge draw. It makes those members feel exclusive and gives them a sense of camaraderie before the main event begins. We did the same at Agency Founders in Dubai.",
+    stealThis: [
+      "Hold your inner circle day one day ahead of the main event if you can swing it. Your top members get a private chance to really connect, and they walk into the main event as a group.",
+    ],
+    details: {
+      client: "Tan Gera",
+      clientTitle: "Co-Founder and CEO, Decentralized Masters",
+      venue: "Bellagio",
+      city: "Las Vegas",
+      region: "NV",
+      year: "2026",
+      dates: "November 11 to 12, 2026",
+    },
+    media: {
+      // TODO(collect): photos (Icon to send, including the fountain dinner).
+      hero: null,
+      challenge: null,
+      band: null,
+      resultLeft: null,
+      resultRight: null,
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, produced The Inflection Club's two private days for Decentralized Masters at the Bellagio in Las Vegas, Nevada on November 11 and 12, 2026, ahead of Decentralized Masters Live, delivering the venue, a dinner on the Grand Patio, a black tie 007 dinner beside the Bellagio fountains and AV for 67 members and guests.",
+  },
+
   // Source: docs/case-studies/interviews/agency-founders-dubai.md: the Fathom
   // research spreadsheet (2026-12-22) and the Grok dossier. Attendance is the
   // tracker's 176 (Icon). Icon, 2026-12-22: no stakes line, no cost saved,
@@ -1885,6 +1959,7 @@ export const EVENT_INDEX = [
   { slug: "pmuw-at-sea", name: "PMU World at Sea", client: "Danny Tran", when: "2026-10", location: "Miami to Nassau and CocoCay", venue: "Wonder of the Seas", size: "455", full: true },
   { slug: "pmuw-2025", name: "PMU World 2025", client: "Danny Tran", when: "2025-09", location: "Hollywood, FL", venue: "Seminole Hard Rock Hotel & Casino", size: "1,500", full: true },
   { slug: "net-rev-summit-2026", name: "Net Rev Summit 2026", client: "Ambro Dipilato", when: "2026-05", location: "Marana, AZ", venue: "Ritz-Carlton Dove Mountain", size: null, full: true },
+  { slug: "inflection-club-2026", name: "The Inflection Club, Las Vegas 2026", client: "Tan Gera", when: "2026-11", location: "Las Vegas, NV", venue: "Bellagio", size: "67", full: true },
   { slug: "decentralized-masters-live", name: "Decentralized Masters Live", client: "Tan and Salim", when: "2026-03", location: "Miami Beach, FL", venue: "Fontainebleau Miami Beach", size: "280", full: true },
   { slug: "fast-start-forum-2024", name: "Fast Start Forum 2025", client: "Tom Wall", when: "2025-02", location: "Fort Lauderdale, FL", venue: "Hilton Fort Lauderdale Marina", size: "194", full: true },
   { slug: "fast-start-forum-2026", name: "Fast Start Forum 2026", client: "Tom Wall", when: "2026-01", location: "Hollywood, FL", venue: "Seminole Hard Rock Hotel & Casino", size: "473", full: true },
