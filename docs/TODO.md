@@ -240,4 +240,5 @@ For context on what is already done, so it does not get re-raised.
 |---|---|
 | Scale or Sell | Photos, Cameron's testimonial (written) and his testimonial video, both with his written permission to publish. The testimonial replaces "Cam called it his best event ever". |
 | PMU World at Sea | A testimonial from Danny Tran, with his written permission, to add as a quote. |
+| Limitless Agency Live 2026 | Photos (about 2,800 taken; no gallery or folder found), and Gill Valerio's written OK to quote "we got our ROI on you already" (said after top tier tickets sold a week from their launch party). Ask once every case study is done (Icon, 22 Dec 2026). |
 | Freedom Queen Live 2026 | The rest of the photos, and a full size original of the hero (the current one is 851px wide and soft on large screens). |
