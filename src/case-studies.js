@@ -816,6 +816,82 @@ export const CASE_STUDIES = [
     ],
   },
 
+  // Source: docs/case-studies/interviews/limitless-live.md: Rachel's research
+  // from the nine calls, Drive and Slack, and Icon's answers of 2026-12-21
+  // and 22. A coaching engagement presented like Hell Yes Live. No Right for
+  // (Icon: skip). Gill is spelled as his own public profiles spell it.
+  {
+    slug: "limitless-agency-live",
+    name: "Limitless Agency Live 2026",
+    format: "EPIC Consulting",
+    approachLead: "Icon coached Gill, Dave and their team through weekly calls from March to the debrief. Their team ran the event.",
+    headline: "How Limitless Agency Live Turned One Promise, From Unsellable to Sellable, Into a Packed Room of 153 Agency Owners",
+    cta: "Want an event coach in your corner?",
+    summary:
+      "Gill Valerio and Dave Pancham of Limitless Agency were planning their second live event, and a flop would have cost them dearly in lost time and money. They hired Icon as their event coach. Over weekly calls we built the event around one promise, going from unsellable to sellable, rebuilt the pitch as a problem and its solution, added an Inner Circle mastermind day for their top tier, and set the room so it would feel full. 153 tickets sold, the room was packed, and far more women came than the year before.",
+    challenge: [
+      "Limitless Agency coaches agency owners. Its first live event was in Tampa the year before, and for the second, in Las Vegas, Gill Valerio framed the goal as retention: an event that kept their community close and paid for itself. A flop would have cost them dearly in lost time and money.",
+      "Seats were the hard part. The goal was 200 to 300 people, and by late April only 47 tickets had sold. The Thursday mastermind still needed a venue, and the year before's offer had promised VIP seats the team now had to honour.",
+    ],
+    approach: [
+      "Coached Gill, Dave and their team on weekly calls from March to the event, with one playbook and one tracker.",
+      "Built the event around one theme, Build a Sellable Agency: an agency that does not require you. The promise was going from unsellable to sellable, and Gill's own presentation ran from chaos to limitless.",
+      "Rebuilt the pitch from a value stack into a problem and its solution, and cut the deck by about 70%.",
+      "Added an Inner Circle mastermind day on the Thursday, in a penthouse at the Fontainebleau. Every event we coach has one: the top tier gets an intimate day with Gill and Dave, it gives the team one more thing to sell, and it helps the event pay for itself. Top tier clients would rather have their day before the event than after it.",
+      "Kept sponsors out of the slot after lunch, the slowest of the day, so they would want to come back next year.",
+      "Reviewed the AV deal with our own AV contact, and held the Friday VIP dinner as a buyout of Wax Rabbit.",
+      "Set the room for fewer seats than tickets sold, because some people never show up.",
+    ],
+    challengesOvercome: [
+      "Seat sales started slow: 47 tickets by late April, 105 by late May. The event sold 153, and the room was set so it would be packed rather than half empty.",
+      "The biggest thing Gill and Dave's team learned was how to build an event the proper way: the right structure, with attention to the through line, the presentation, the offer and the transformation the event delivers.",
+    ],
+    scope: [
+      ["Coaching", "Weekly calls with Gill, Dave and their team, from March to the debrief."],
+      ["Theme", "Build a Sellable Agency, from unsellable to sellable."],
+      ["Pitch", "The pitch rebuilt as a problem and its solution, and the deck cut by about 70%."],
+      ["Inner Circle", "A Thursday mastermind day for the top tier, in a Fontainebleau penthouse."],
+      ["Sponsors", "Sponsor placement in the run of show."],
+      ["Vendors", "AV deal review and the Wax Rabbit VIP dinner buyout."],
+    ],
+    metrics: { attendance: "153", productionDays: null, costSaved: null },
+    highlights: [
+      ["153", "Tickets sold"],
+      ["2nd", "Limitless Agency Live"],
+    ],
+    results: [
+      "The room was packed, and there were far more women in it than the year before. The team called the AV the best money they spent, and the event looked the part from the stage to the back row.",
+      "Gill and Dave left knowing how to build an event the proper way: structure, through line, presentation, offer and transformation, all pulling in the same direction.",
+    ],
+    rightFor: null,
+    stealThis: [
+      "Seat the room for fewer than you sold. If you have sold 120 tickets, set it for 110, because some people will not show up, and a packed room beats empty chairs.",
+    ],
+    details: {
+      client: "Gill Valerio and Dave Pancham",
+      clientTitle: null,
+      venue: "Durango Casino & Resort",
+      city: "Las Vegas",
+      region: "NV",
+      year: "2026",
+      dates: "June 11 to 14, 2026",
+    },
+    media: {
+      // TODO(collect): photos (about 2,800 taken; no gallery or folder found yet).
+      hero: null,
+      challenge: null,
+      band: null,
+      resultLeft: null,
+      resultRight: null,
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, coached Gill Valerio and Dave Pancham of Limitless Agency through Limitless Agency Live 2026 at the Durango Casino & Resort in Las Vegas, Nevada in June 2026, delivering weekly event coaching, the theme and pitch, an Inner Circle mastermind day and run of show guidance for 153 attendees.",
+  },
+
   // Source: docs/case-studies/interviews/scale-or-sell.md, draft v2 and
   // Icon's answers of 2026-11-22. A coaching engagement presented like Hell
   // Yes Live: Icon coached, Pablo ran the days on site. The testimonial and
@@ -1736,7 +1812,7 @@ export const EVENT_INDEX = [
   { slug: "fast-start-forum-2026", name: "Fast Start Forum 2026", client: "Tom Wall", when: "2026-01", location: "Hollywood, FL", venue: "Seminole Hard Rock Hotel & Casino", size: "473", full: true },
   { slug: "the-sales-summit", name: "The Sales Summit", client: "Jeremy Miner", when: "2026-07", location: "Irving, TX", venue: "Irving Convention Center at Las Colinas", size: "700", full: true },
   { slug: "hell-yes-live", name: "Hell Yes Live 2026", client: "Becca Pike", when: "2026-07", location: "Lexington, KY", venue: "The Manchester Hotel", size: "99", full: true },
-  { slug: "limitless-live", name: "Limitless Live", client: "Gil Valerio", when: "2026", location: null, venue: null, size: null, full: false },
+  { slug: "limitless-agency-live", name: "Limitless Agency Live 2026", client: "Gill Valerio and Dave Pancham", when: "2026-06", location: "Las Vegas, NV", venue: "Durango Casino & Resort", size: "153", full: true },
   { slug: "women-and-wealth", name: "Women and Wealth", client: "Shelby Sapp", when: "2026-07", location: "Fort Lauderdale, FL", venue: "Broward County Convention Center", size: "3,000", full: true },
   { slug: "closers-io-retreat", name: "Closers.io Retreat", client: "Cole Gordon", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "commas-air-traffic", name: "Commas Air Traffic", client: "Commas", when: "2026-09", location: "Las Vegas, NV", venue: "AREA15", size: "400", full: true },
