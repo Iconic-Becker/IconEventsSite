@@ -102,6 +102,36 @@ purpose (money), as are on site deals (client revenue).
   slides to 24. I want to kiss you and kill you at the same time" is a
   Slack message of Jun 9; no permission on record.
 
+## Icon's answers (2026-12-22)
+
+Verbatim:
+
+> 1. flop would have been hundreds of thousands of dollars in lost time
+> and money
+> 2. So we suggested having an Inner Circle Day because it's common for
+> all of our events to have an Inner Circle Day. We find that VIP events,
+> you know, if you're going to have like a VVIP tier, so if there's three
+> tiers in the event, you have GA, you have VIP, then you have VVIP. If
+> you do your VVIP, you're able to afford the event, you make it really
+> intimate, it gives you another element that you can sell to people, and
+> most of the time the clients usually like to afford the event.
+> 3. I would say that the biggest thing they learned is how to overcome
+> building an event the proper way with the right structure, with the
+> right attention to the through line, the presentation and the author.
+> 4. skip this
+> 5. yeah thats a good line Since some people won't show up,
+
+Read as: the stakes were hundreds of thousands in lost time and money
+(page wording to avoid a dollar figure: confirm); the Inner Circle Day is
+Iconic's standard VVIP tier, intimate, another thing to sell, and it helps
+the event pay for itself ("afford" read as "fund"); the challenge
+overcome is learning to build an event properly, with the right
+structure, through line, presentation and offer ("author" read as
+"offer": confirm); no Right for section; Steal This approved, with the
+reason that some people will not show up. The Durango, penthouse and Wax
+Rabbit whys were not answered. "we got our ROI on you already": the brain
+holds nothing on the Mar 17 call beyond Rachel's timestamp (01:59).
+
 ## Q1. What did they come to you with?
 
 ## Q2. What made this one hard?
