@@ -843,7 +843,8 @@ export const CASE_STUDIES = [
       "Set the room for fewer seats than tickets sold, because some people never show up.",
     ],
     challengesOvercome: [
-      "Seat sales started slow: 47 tickets by late April, 105 by late May. The event sold 153, and the room was set so it would be packed rather than half empty.",
+      "The new strategy paid off early. A week after a launch party run on it, a handful of top tier tickets had already sold, and Gill told us the coaching had paid for itself.",
+      "Seat sales overall started slow: 47 tickets by late April, 105 by late May. The event sold 153, and the room was set so it would be packed rather than half empty.",
       "The biggest thing Gill and Dave's team learned was how to build an event the proper way: the right structure, with attention to the through line, the presentation, the offer and the transformation the event delivers.",
     ],
     scope: [

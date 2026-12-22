@@ -190,3 +190,14 @@ No draft is possible from the brain. Placeholders only.
 - Aftermovie:
 - Testimonial video:
 - Photo folder / photographer / usage rights:
+
+## Gil's ROI quote, in context (Icon, 2026-12-22)
+
+> so we did our launch party last werek following the new strategy and
+> just like that we already sold a handful of VVIP tickets along with it
+> so we got out roi on you already from gil
+
+Gil's words (Mar 17 call, about 01:59), as Icon recalls them: a week after
+a launch party run on the new strategy, they had already sold a handful of
+top tier tickets, "so we got our ROI on you already". On the page as a
+paraphrase only; the quote itself waits for Gil's written OK.
