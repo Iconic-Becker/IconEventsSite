@@ -1,6 +1,8 @@
 # Fathom research prompt: every event without a case study
 
-Paste the prompt below into the Fathom robot (Iconic, 2026-12-22). It runs
+Paste the prompt below into the Fathom robot (Iconic, 2026-12-22). M+
+Masterclass 2026 is left out on purpose: it will not be listed on the site
+(Iconic, 2026-12-22). It runs
 the interview protocol's six questions against the call record for every
 event that has no case study yet, newest first. Paste the answers back
 into a Claude session; they are sorted into
@@ -49,8 +51,6 @@ THE EVENTS (newest first)
 2026
 - Agency Founders Dubai (M130): Eddie Maalouf and Terry Maalouf, BAD
   Marketing; Armani Hotel Dubai, Burj Khalifa; Feb 2 to 6, 2026.
-- M+ Masterclass 2026 (M145): Kuldeep Madan, Madan Plus; Eden Roc Miami
-  Beach; Sep 27 to 29, 2026.
 - The Inflection Club (M181): Tan Gera and Salim, Decentralized Masters;
   hosts Maxwell and Vanessa; Bellagio, Las Vegas; Nov 11 to 12, 2026.
 - DML Vegas (M181): Decentralized Masters Live, Tan Gera and Salim;
