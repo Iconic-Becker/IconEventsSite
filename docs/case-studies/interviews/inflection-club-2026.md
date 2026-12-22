@@ -263,3 +263,12 @@ names the Grand Patio for the club dinner and puts the 007 dinner "beside
 the Bellagio fountains" without naming the room. No Tan quote. DML Vegas
 is a separate pass.
 
+## Icon's correction (2026-12-22)
+
+> the 007 dinner was on the grand patio, lago was for the private dinner
+> next to the fountains
+
+So: the black tie 007 dinner was the club dinner on the Grand Patio; the
+private dinner for the presidential members was at Lago, beside the
+fountains. The page now says so.
+
