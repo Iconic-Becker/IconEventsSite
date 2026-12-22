@@ -43,6 +43,7 @@ const RECAP_GROUPS = [
 ]
 
 const CASE_STUDY_GROUP = [
+  ["inflection-club-2026", "The Inflection Club, Las Vegas 2026", "Decentralized Masters, Las Vegas", "Two private days for 67 members, ending in a black tie dinner by the Bellagio fountains."],
   ["women-and-wealth", "Women and Wealth", "Shelby Sapp, Fort Lauderdale, FL", "Shelby's first event: 3,000 women, and three pink cars on the third floor."],
   ["scale-or-sell", "Scale or Sell", "Cameron England, Fort Lauderdale, FL", "Sold out a month early, with $14K saved on the venue and AV."],
   ["limitless-agency-live", "Limitless Agency Live 2026", "Gill Valerio and Dave Pancham, Las Vegas", "A packed room of 153 agency owners, coached from the first call to the debrief."],
