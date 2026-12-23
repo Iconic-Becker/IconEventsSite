@@ -4,10 +4,10 @@ import SiteHeader from "./SiteHeader.jsx"
 import Cta from "./Cta.jsx"
 import { CONTACT_EMAIL } from "../lib/contact.js"
 
-/* /get-a-quote: the enquiry form as a page in its own right, split down the
-   middle: the pitch on the left, the form on the right. The brass tab under
-   the nav and every "Start a conversation" button land here. /contact is the
-   short page for everything else.
+/* /get-a-quote: the enquiry form as a page in its own right: the pitch on
+   the left, the form on the right, one dark surface behind both. The brass
+   tab under the nav and every "Start a conversation" button land here.
+   /contact is the short page for everything else.
 
    It renders the same Cta component the homepage closes on, in its split
    layout, so there is one form, one validation path and one submit. A second
@@ -27,7 +27,7 @@ const STEPS = [
 
 function Aside() {
   return (
-    <div className="mt-12 max-w-md">
+    <div className="mt-12 max-w-md lg:mt-10">
       <ol className="border-t border-bone/15">
         {STEPS.map((step) => (
           <li key={step.n} className="flex gap-5 border-b border-bone/15 py-5">

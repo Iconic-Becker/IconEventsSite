@@ -121,6 +121,32 @@ body {
   animation: fade-rise 0.8s ease-out both;
 }
 
+/* The enquiry conversation: each question rises in as the last one leaves,
+   its answers a beat behind it. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-in,
+.step-in .step-row {
+  animation: step-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in,
+  .step-in .step-row { animation: none; }
+}
+
+/* A browser's autofill paints its own pale background, which on the dark
+   panel reads as a white box. Keep the field the colour it was. */
+.conversation input:-webkit-autofill,
+.conversation input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-bone);
+  caret-color: var(--color-bone);
+  box-shadow: 0 0 0 100px #1a2221 inset;
+}
+
 /* Trusted-by logos: each one rises out of focus as the row comes into view,
    a tenth of a second behind the last. Same family as fade-rise, slower, with
    the focus pull. The animation runs on a wrapper, not the image, so it does
