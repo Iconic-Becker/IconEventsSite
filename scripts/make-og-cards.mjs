@@ -76,6 +76,13 @@ const CASE_CARDS = [
     eyebrow: "Iconic Events · Eddie Maalouf",
     title: "Agency Founders Dubai.",
   },
+  {
+    out: "og/creator-fest.jpg",
+    img: "/images/gallery/creator-fest/01.webp",
+    pos: "50% 50%",
+    eyebrow: "Iconic Events",
+    title: "Creator Fest.",
+  },
 ]
 
 const casePage = (card) => `<!doctype html>

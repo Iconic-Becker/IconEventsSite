@@ -844,5 +844,243 @@
     960
    ]
   ]
+ },
+ "/images/gallery/creator-fest/01.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/01-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/01-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/02.webp": {
+  "w": 1283,
+  "h": 1920,
+  "set": [
+   [
+    "/images/gallery/creator-fest/02-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/02-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/03.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/03-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/03-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/04.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/04-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/04-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/05.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/05-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/05-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/06.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/06-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/06-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/07.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/07-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/07-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/08.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/08-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/08-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/09.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/09-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/09-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/10.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/10-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/10-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/11.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/11-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/11-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/12.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/12-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/12-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/13.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/13-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/13-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/14.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/14-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/14-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/15.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/15-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/15-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/16.webp": {
+  "w": 1920,
+  "h": 1283,
+  "set": [
+   [
+    "/images/gallery/creator-fest/16-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/16-960.webp",
+    960
+   ]
+  ]
+ },
+ "/images/gallery/creator-fest/17.webp": {
+  "w": 1920,
+  "h": 1280,
+  "set": [
+   [
+    "/images/gallery/creator-fest/17-480.webp",
+    480
+   ],
+   [
+    "/images/gallery/creator-fest/17-960.webp",
+    960
+   ]
+  ]
  }
 }
