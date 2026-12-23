@@ -121,30 +121,84 @@ body {
   animation: fade-rise 0.8s ease-out both;
 }
 
-/* The enquiry conversation: each question rises in as the last one leaves,
-   its answers a beat behind it. */
+/* The enquiry conversation.
+
+   A question leaves upward before the next arrives; the next arrives word by
+   word, and its answers follow a beat behind, one after another. */
 @keyframes step-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes step-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes cheer-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* The photograph never quite sits still. */
+@keyframes conv-drift {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.12); }
+}
 
-.step-in,
-.step-in .step-row {
-  animation: step-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+.conversation .word {
+  display: inline-block;
+  animation: word-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+.conversation .step-in .step-row {
+  animation: step-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(260ms + var(--i, 0) * 60ms);
+}
+.conversation .step-out {
+  animation: step-out 0.22s ease-in both;
+}
+.conversation .cheer {
+  animation: cheer-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.conversation .conv-drift {
+  animation: conv-drift 18s ease-in-out infinite alternate paused;
+}
+.conversation .conv-drift.is-on {
+  animation-play-state: running;
+}
+
+/* A slow light across the brass button when the pointer arrives. */
+.conv-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.conv-sheen:not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step-in,
-  .step-in .step-row { animation: none; }
+  .conversation .word,
+  .conversation .step-in .step-row,
+  .conversation .step-out,
+  .conversation .cheer,
+  .conversation .conv-drift { animation: none; }
+  .conv-sheen::after { display: none; }
 }
 
 /* A browser's autofill paints its own pale background, which on the dark
-   panel reads as a white box. Keep the field the colour it was. */
+   page reads as a white box. Hold the field transparent instead. */
 .conversation input:-webkit-autofill,
 .conversation input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-bone);
   caret-color: var(--color-bone);
-  box-shadow: 0 0 0 100px #1a2221 inset;
+  transition: background-color 99999s ease-out 99999s;
 }
 
 /* Trusted-by logos: each one rises out of focus as the row comes into view,
