@@ -65,7 +65,8 @@
                 made, used as the FAQ answer.
    details      { client, clientTitle, venue, city, region, year, dates }.
    media        hero, challenge, band, resultLeft, resultRight: {src, alt}
-                or null. gallery: array of {src, alt}, normally three.
+                or null. gallery: array of {src, alt}, normally three; an
+                optional position ("50% 10%") sets where a frame is cropped.
                 aftermovieUrl, testimonialUrl: YouTube or Vimeo watch links.
    testimonial  { quote, approved }. Renders only when approved is true.
    faqExtra     Optional [[q, a]] beyond the generated set.
@@ -298,13 +299,37 @@ export const CASE_STUDIES = [
       dates: null,
     },
     media: {
-      // TODO(collect): photos, aftermovie and testimonial links to come from Iconic.
-      hero: null,
-      challenge: null,
-      band: null,
-      resultLeft: null,
-      resultRight: null,
-      gallery: [],
+      // TODO(collect): aftermovie and testimonial links to come from Iconic.
+      hero: { src: "/images/gallery/creatorhub-live/26.webp", alt: "The networking mixer from the stage, a packed ballroom in gowns and suits, phones up and hands in the air, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      challenge: { src: "/images/gallery/creatorhub-live/27.webp", alt: "Two speakers on the stage couch in front of the blue, yellow and red arrow backdrop, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      band: { src: "/images/gallery/creatorhub-live/28.webp", alt: "A speaker on the hedge wall stage, lit green, over the audience at their tables, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      resultLeft: { src: "/images/gallery/creatorhub-live/29.webp", alt: "The Lamborghini mid painting, orange and black paint across the masked bodywork, the crowd filming through the sheeting, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      resultRight: { src: "/images/gallery/creatorhub-live/30.webp", alt: "Guests in gowns and suits watching the stage at the networking mixer, cameras rolling, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      gallery: [
+        { src: "/images/gallery/creatorhub-live/31.webp", alt: "The finished Lamborghini on the paint splattered drop sheet, the event's arrows painted on the floor in front of it, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/32.webp", alt: "The host singing to the mixer crowd through the haze, guests filming from the front, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/33.webp", alt: "The busy expo corridor between sessions, attendees talking in front of the booths, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/34.webp", alt: "Eddie Maalouf on the main stage beside his name panel, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/35.webp", alt: "Four attendees waving and laughing for the camera, badges on, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/36.webp", alt: "A speaker on a partner event's stage inside CreatorHub, his name lit on the panel beside him, the room at their tables, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/37.webp", alt: "A speaker in orange in front of the giant play button stage, framed in blue light, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/38.webp", alt: "The host with a microphone interviewing a guest at the mixer, cameras all around, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/39.webp", alt: "A speaker with a mic looking out over a packed room under blue and gold ceiling light, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/40.webp", alt: "A three person panel on stage beside a partner event's sign, the screen behind them lit like a night sky, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/41.webp", alt: "A speaker in red walking the hedge wall stage, the audience at their tables in front, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/42.webp", alt: "A panel of three on the stage sofa, the host's back to the camera, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/43.webp", alt: "Guests smiling at the stage at the networking mixer, drinks in hand, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/44.webp", alt: "The mixer crowd gathered round, phones and cameras up, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/45.webp", alt: "A speaker smiling at the room, light shapes across the ceiling behind him, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/46.webp", alt: "An attendee in a white coat striding down the gold lit expo corridor, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/47.webp", alt: "Three attendees grinning with peace signs on the expo floor, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/48.webp", alt: "Attendees comparing phones in front of a neon sign on a green wall, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/49.webp", alt: "A speaker in red presenting beside her slide on the big screen, at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/12.webp", alt: "The host on the mixer stage, mic in hand and arm raised, the crowd lit blue below at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/17.webp", alt: "Four speakers on stage, fists raised, with a crowd holding up phone lights behind them at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/22.webp", alt: "Neon CHL letters in blue, yellow and red in front of the hedge wall stage at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+        { src: "/images/gallery/creatorhub-live/05.webp", alt: "A packed ballroom floor at the networking mixer, attendees filming and dancing under pink and gold light at CreatorHub Live 2025, the JW Marriott Orlando Bonnet Creek in Orlando, Florida" },
+      ],
       aftermovieUrl: null,
       testimonialUrl: null,
     },
@@ -650,6 +675,157 @@ export const CASE_STUDIES = [
     ],
   },
 
+  // Source: docs/case-studies/interviews/inflection-club-2026.md: the Fathom
+  // research (2026-12-22) and Icon's recap of 2026-12-22. Its own event at
+  // Icon's call; DML Vegas is a separate page. No client quote (Icon).
+  {
+    slug: "inflection-club-2026",
+    name: "The Inflection Club, Las Vegas 2026",
+    format: "Inner circle day",
+    headline: "How Decentralized Masters Gave Its Inflection Club Two Private Days in Vegas Before the Main Event, From a 007 Black Tie Dinner to a Private Table Beside the Bellagio Fountains",
+    cta: "Want an inner circle day your top members never forget?",
+    summary:
+      "Decentralized Masters launched the Inflection Club at their first live event in Miami, and every event since has a community element built in. Before Decentralized Masters Live in Las Vegas, Tan Gera and the club's presidents, Maxwell Nee and Vanessa Braun, wanted their members to have a private, high quality experience of their own. We gave the club two days at the Bellagio during Formula One week: sessions, a black tie, 007 themed dinner on the Grand Patio, and a private dinner for the presidential members at Lago, beside the Bellagio fountains. 67 members and guests came.",
+    challenge: [
+      "We produced Decentralized Masters Live in Miami earlier in the year, and the Inflection Club was launched there, as part of the offer. The Decentralized Masters events are built around community, so every one of them has a community element inside it. We help with the masterminds, and with the community events around them.",
+      "For Las Vegas, Tan Gera, co-founder and CEO of Decentralized Masters, and the club's presidents, Maxwell Nee and Vanessa Braun, wanted the club to have an independent, great experience of its own: private and high quality, before the main event kicked off.",
+      "The hard part was Vegas. Formula One week makes availability and options very hard to find, and union rules add three extra steps to everything.",
+    ],
+    approach: [
+      "Held the club's two days at the Bellagio, ahead of Decentralized Masters Live, so members had the hotel and each other to themselves before the main event began.",
+      "Kept the dinners on property. In Formula One week, coordinating Ubers and drivers would have been too hard for members, and leaving the property would have broken the experience. The Bellagio is a beautiful property, so we converted space it already had into something usable.",
+      "Turned the Grand Patio into the club's dinner instead of booking an outside restaurant, and made it black tie with a 007 theme. We were in Vegas, it is fun, and it looks really good.",
+      "Gave the presidential members, the highest tier of the club, a private dinner of their own at Lago, on the balcony beside the Bellagio fountains.",
+      "Gave club members their own badge colour for the main event, so they stood out across the bigger room.",
+      "Brought the AV in from out of state rather than through the union system, and set the session room with two screens so it read well from every seat.",
+    ],
+    challengesOvercome: [
+      "Getting in, setting up and working around the Bellagio's schedule during Formula One week was hard, and the hotel was not as responsive as we wanted in the run up. We worked around it, and nothing broke.",
+      "A computer crashed halfway through rendering the session recordings after the event. All the footage was safe: we restarted the edit overnight and delivered the recordings the next day.",
+    ],
+    scope: [
+      ["Venue", "The Bellagio, its session room and dining spaces, in Formula One week."],
+      ["Dinners", "The black tie 007 club dinner on the Grand Patio, and the presidential members' private dinner at Lago."],
+      ["AV", "AV brought in from out of state, with two screens in the session room."],
+      ["Badges", "Club members' own badge colour for the main event."],
+      ["Content", "Session recordings and a recap video for the club."],
+    ],
+    metrics: { attendance: "67", productionDays: null, costSaved: null },
+    highlights: [
+      ["67", "Members and guests"],
+      ["2", "Private days before the main event"],
+      ["007", "Black tie dinner theme"],
+    ],
+    results: [
+      "More than anything, the club got community connection. The sessions were well done and we captured them, but the moment members talked about afterwards was the presidential dinner: a private balcony dinner at Lago, beside the Bellagio fountains, something they had never experienced before, to celebrate the presidential members.",
+      "Members came into Decentralized Masters Live already connected, and Decentralized Masters engaged us for the next Inflection Club.",
+    ],
+    rightFor: "Anyone running an event with two groups of people: standard attendees and an inner circle. A day ahead of the event just for the inner circle is always a huge draw. It makes those members feel exclusive and gives them a sense of camaraderie before the main event begins. We did the same at Agency Founders in Dubai.",
+    stealThis: [
+      "Hold your inner circle day one day ahead of the main event if you can swing it. Your top members get a private chance to really connect, and they walk into the main event as a group.",
+    ],
+    details: {
+      client: "Tan Gera",
+      clientTitle: "Co-Founder and CEO, Decentralized Masters",
+      venue: "Bellagio",
+      city: "Las Vegas",
+      region: "NV",
+      year: "2026",
+      dates: "November 11 to 12, 2026",
+    },
+    media: {
+      // TODO(collect): photos (Icon to send, including the fountain dinner).
+      hero: null,
+      challenge: null,
+      band: null,
+      resultLeft: null,
+      resultRight: null,
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, produced The Inflection Club's two private days for Decentralized Masters at the Bellagio in Las Vegas, Nevada on November 11 and 12, 2026, ahead of Decentralized Masters Live, delivering the venue, a black tie 007 dinner on the Grand Patio, a private dinner at Lago beside the Bellagio fountains and AV for 67 members and guests.",
+  },
+
+  // Source: docs/case-studies/interviews/agency-founders-dubai.md: the Fathom
+  // research spreadsheet (2026-12-22) and the Grok dossier. Attendance is the
+  // tracker's 176 (Icon). Icon, 2026-12-22: no stakes line, no cost saved,
+  // Steal This is the speaker gifts, Terry is Maalouf.
+  {
+    slug: "agency-founders-dubai",
+    name: "Agency Founders Dubai 2026",
+    format: "Summit",
+    headline: "How Agency Founders Took 176 Agency Owners to the Burj Khalifa, From a Dinner on the 122nd Floor to a Yacht on the Gulf",
+    cta: "Want to take your community somewhere they have never been?",
+    summary:
+      "Agency Founders is Eddie Maalouf's educational summit for agency owners, and for 2026 BAD Marketing took it to Dubai. We ran five days at the Armani Hotel inside the Burj Khalifa: a VIP dinner on the 122nd floor, VIP sessions, two general days, and a closing day on a yacht. Dubai asks more of an event than anywhere else, from government permits to customs, and we cleared every one of them. 176 people, almost all agency owners, made the trip.",
+    challenge: [
+      "Agency Founders is Eddie Maalouf's educational summit for agency owners, run by BAD Marketing with Terry Maalouf leading the experience design. For 2026 they wanted it in Dubai, and they wanted the room to be agency owners only: no staff filling seats, between 150 and 200 of the right people.",
+      "Dubai is stricter about events than almost anywhere. Nothing happens without government approval, including a permit for every paid member of staff, and every shipment has to clear customs. The dates had to miss Ramadan, shirt sizes and dietary needs had not been collected when tickets were sold, and with every seat sold the room was at its limit.",
+    ],
+    approach: [
+      "Held the summit at the Armani Hotel Dubai, inside the Burj Khalifa, with the dates set for early February to stay clear of Ramadan.",
+      "Built five days around the VIPs: an opening dinner as a full buyout of Atmosphere on the 122nd floor of the Burj Khalifa, a VIP day of sessions and a mixer, two general days with dinners, and a closing VIP day on a yacht.",
+      "Seated general attendees schoolroom style with the VIPs at round tables in front, about 60 of them, and planned the seating to the last chair.",
+      "Took every Dubai government approval on ourselves, from the event permit to the permits for each member of staff.",
+      "Gave the speakers custom black and gold hookahs, and shipped the gifts for American speakers straight from the maker to their homes, so nothing had to clear Dubai customs.",
+      "Negotiated the use of the screens, sound and engineer the hotel had installed in the ballroom after the contract was signed.",
+    ],
+    challengesOvercome: [
+      "The Dubai government approved the event five days before it opened, after every document, permit and passport had been filed and checked.",
+      "Days before the event the badge shipment went astray and our flights to Dubai were rerouted. The badges were redirected and arrived on time, and the team still landed in time to finalise every last detail.",
+    ],
+    scope: [
+      ["Venue", "The Armani Hotel Dubai in the Burj Khalifa."],
+      ["Permits", "Dubai government event approval and permits for every member of staff."],
+      ["Dining", "A full buyout of Atmosphere on the 122nd floor, and the dinners on the general days."],
+      ["Seating", "Schoolroom style with VIP round tables in front."],
+      ["AV", "The ballroom's newly installed screens, sound and engineer, negotiated into the deal."],
+      ["Gifts", "Custom hookahs for the speakers, shipped direct to the American speakers."],
+      ["Logistics", "Badges, lanyards, swag and the VIP yacht day."],
+      ["On site", "Execution across all five days."],
+    ],
+    metrics: { attendance: "176", productionDays: null, costSaved: null },
+    highlights: [
+      ["176", "Attendees"],
+      ["122nd", "Floor of the Burj Khalifa"],
+      ["5", "Days in Dubai"],
+    ],
+    results: [
+      "A phenomenal end to the Agency Founders chapter. Terry's attention to the experience showed in every detail, and our photographer turned edits around within the hour, so attendees saw the day while they were still living it.",
+    ],
+    rightFor: "Agency owners who want to push the boundary of what is possible. The room is vetted, agency owners only, so it is not a place to bring your team.",
+    stealThis: [
+      "Ship international speaker gifts straight from the maker to each speaker's home. Nothing has to clear customs where the event is held, and nobody has to carry a gift home on the plane.",
+    ],
+    details: {
+      client: "Eddie Maalouf",
+      clientTitle: "CEO, BAD Marketing",
+      venue: "Armani Hotel Dubai, Burj Khalifa",
+      city: "Dubai",
+      region: "UAE",
+      year: "2026",
+      dates: "February 2 to 6, 2026",
+    },
+    media: {
+      // Four photos from Icon, 2026-12-22. TODO(collect): replace or add to
+      // these later from Victor Moreira's full set in the M130 Drive folder.
+      hero: { src: "/images/gallery/agency-founders-dubai/01.webp", alt: "The Agency Founders dinner set in the ballroom of the Armani Hotel Dubai: long black tables lit down the middle, gold, black and white balloons overhead and the AF logo on stage" },
+      challenge: { src: "/images/gallery/agency-founders-dubai/02.webp", alt: "A violinist in a sequinned gown on a round stage under a spotlight and a cloud of gold, black and white balloons at Agency Founders Dubai 2026" },
+      band: null,
+      resultLeft: { src: "/images/gallery/agency-founders-dubai/03.webp", alt: "Two Agency Founders attendees laughing together over dinner in Dubai" },
+      resultRight: { src: "/images/gallery/agency-founders-dubai/04.webp", alt: "Agency owners seated along the long tables at the Agency Founders dinner, with the violinist playing in front of the stage at the Armani Hotel Dubai" },
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, produced Agency Founders Dubai 2026 for Eddie Maalouf of BAD Marketing at the Armani Hotel Dubai in the Burj Khalifa, Dubai, UAE from February 2 to 6, 2026, delivering Dubai government permits, a VIP dinner on the 122nd floor, a VIP yacht day and on site execution for 176 attendees.",
+  },
+
   // Source: docs/case-studies/interviews/bad-takeover-2026.md, Icon's answer
   // of 2026-11-22. Not to be confused with Bad After Dark (January 2024).
   // Attendance is the highest count on record (the AREA15 planning call).
@@ -800,6 +976,83 @@ export const CASE_STUDIES = [
         "Plan for a venue where nothing can be bought once it sails and late arrivals miss the event. For PMU World at Sea, Iconic Events shipped every sponsor's workshop materials far earlier than a hotel event needs and cleared them through international and port security, ran the AV on board, held sessions in the ship's main theater and workshops in the afternoons, and managed boarding for 455 attendees.",
       ],
     ],
+  },
+
+  // Source: docs/case-studies/interviews/limitless-live.md: Rachel's research
+  // from the nine calls, Drive and Slack, and Icon's answers of 2026-12-21
+  // and 22. A coaching engagement presented like Hell Yes Live. No Right for
+  // (Icon: skip). Gill is spelled as his own public profiles spell it.
+  {
+    slug: "limitless-agency-live",
+    name: "Limitless Agency Live 2026",
+    format: "EPIC Consulting",
+    approachLead: "Icon coached Gill, Dave and their team through weekly calls from March to the debrief. Their team ran the event.",
+    headline: "How Limitless Agency Live Turned One Promise, From Unsellable to Sellable, Into a Packed Room of 153 Agency Owners",
+    cta: "Want an event coach in your corner?",
+    summary:
+      "Gill Valerio and Dave Pancham of Limitless Agency were planning their second live event, and a flop would have cost them dearly in lost time and money. They hired Icon as their event coach. Over weekly calls we built the event around one promise, going from unsellable to sellable, rebuilt the pitch as a problem and its solution, added an Inner Circle mastermind day for their top tier, and set the room so it would feel full. 153 tickets sold, the room was packed, and far more women came than the year before.",
+    challenge: [
+      "Limitless Agency coaches agency owners. Its first live event was in Tampa the year before, and for the second, in Las Vegas, Gill Valerio framed the goal as retention: an event that kept their community close and paid for itself. A flop would have cost them dearly in lost time and money.",
+      "Seats were the hard part. The goal was 200 to 300 people, and by late April only 47 tickets had sold. The Thursday mastermind still needed a venue, and the year before's offer had promised VIP seats the team now had to honour.",
+    ],
+    approach: [
+      "Coached Gill, Dave and their team on weekly calls from March to the event, with one playbook and one tracker.",
+      "Built the event around one theme, Build a Sellable Agency: an agency that does not require you. The promise was going from unsellable to sellable, and Gill's own presentation ran from chaos to limitless.",
+      "Rebuilt the pitch from a value stack into a problem and its solution, and cut the deck by about 70%.",
+      "Added an Inner Circle mastermind day on the Thursday, in a penthouse at the Fontainebleau. Every event we coach has one: the top tier gets an intimate day with Gill and Dave, it gives the team one more thing to sell, and it helps the event pay for itself. Top tier clients would rather have their day before the event than after it.",
+      "Kept sponsors out of the slot after lunch, the slowest of the day, so they would want to come back next year.",
+      "Reviewed the AV deal with our own AV contact, and held the Friday VIP dinner as a buyout of Wax Rabbit.",
+      "Set the room for fewer seats than tickets sold, because some people never show up.",
+    ],
+    challengesOvercome: [
+      "The new strategy paid off early. A week after a launch party run on it, a handful of top tier tickets had already sold, and Gill told us the coaching had paid for itself.",
+      "Seat sales overall started slow: 47 tickets by late April, 105 by late May. The event sold 153, and the room was set so it would be packed rather than half empty.",
+      "The biggest thing Gill and Dave's team learned was how to build an event the proper way: the right structure, with attention to the through line, the presentation, the offer and the transformation the event delivers.",
+    ],
+    scope: [
+      ["Coaching", "Weekly calls with Gill, Dave and their team, from March to the debrief."],
+      ["Theme", "Build a Sellable Agency, from unsellable to sellable."],
+      ["Pitch", "The pitch rebuilt as a problem and its solution, and the deck cut by about 70%."],
+      ["Inner Circle", "A Thursday mastermind day for the top tier, in a Fontainebleau penthouse."],
+      ["Sponsors", "Sponsor placement in the run of show."],
+      ["Vendors", "AV deal review and the Wax Rabbit VIP dinner buyout."],
+    ],
+    metrics: { attendance: "153", productionDays: null, costSaved: null },
+    highlights: [
+      ["153", "Tickets sold"],
+      ["2nd", "Limitless Agency Live"],
+    ],
+    results: [
+      "The room was packed, and there were far more women in it than the year before. The team called the AV the best money they spent, and the event looked the part from the stage to the back row.",
+      "Gill and Dave left knowing how to build an event the proper way: structure, through line, presentation, offer and transformation, all pulling in the same direction.",
+    ],
+    rightFor: null,
+    stealThis: [
+      "Seat the room for fewer than you sold. If you have sold 120 tickets, set it for 110, because some people will not show up, and a packed room beats empty chairs.",
+    ],
+    details: {
+      client: "Gill Valerio and Dave Pancham",
+      clientTitle: null,
+      venue: "Durango Casino & Resort",
+      city: "Las Vegas",
+      region: "NV",
+      year: "2026",
+      dates: "June 11 to 14, 2026",
+    },
+    media: {
+      // TODO(collect): photos (about 2,800 taken; no gallery or folder found yet).
+      hero: null,
+      challenge: null,
+      band: null,
+      resultLeft: null,
+      resultRight: null,
+      gallery: [],
+      aftermovieUrl: null,
+      testimonialUrl: null,
+    },
+    testimonial: { quote: null, approved: false },
+    citation:
+      "Iconic Events, a Florida based event production and coordination company, coached Gill Valerio and Dave Pancham of Limitless Agency through Limitless Agency Live 2026 at the Durango Casino & Resort in Las Vegas, Nevada in June 2026, delivering weekly event coaching, the theme and pitch, an Inner Circle mastermind day and run of show guidance for 153 attendees.",
   },
 
   // Source: docs/case-studies/interviews/scale-or-sell.md, draft v2 and
@@ -1717,36 +1970,36 @@ export const EVENT_INDEX = [
   { slug: "pmuw-at-sea", name: "PMU World at Sea", client: "Danny Tran", when: "2026-10", location: "Miami to Nassau and CocoCay", venue: "Wonder of the Seas", size: "455", full: true },
   { slug: "pmuw-2025", name: "PMU World 2025", client: "Danny Tran", when: "2025-09", location: "Hollywood, FL", venue: "Seminole Hard Rock Hotel & Casino", size: "1,500", full: true },
   { slug: "net-rev-summit-2026", name: "Net Rev Summit 2026", client: "Ambro Dipilato", when: "2026-05", location: "Marana, AZ", venue: "Ritz-Carlton Dove Mountain", size: null, full: true },
+  { slug: "inflection-club-2026", name: "The Inflection Club, Las Vegas 2026", client: "Tan Gera", when: "2026-11", location: "Las Vegas, NV", venue: "Bellagio", size: "67", full: true },
   { slug: "decentralized-masters-live", name: "Decentralized Masters Live", client: "Tan and Salim", when: "2026-03", location: "Miami Beach, FL", venue: "Fontainebleau Miami Beach", size: "280", full: true },
   { slug: "fast-start-forum-2024", name: "Fast Start Forum 2025", client: "Tom Wall", when: "2025-02", location: "Fort Lauderdale, FL", venue: "Hilton Fort Lauderdale Marina", size: "194", full: true },
   { slug: "fast-start-forum-2026", name: "Fast Start Forum 2026", client: "Tom Wall", when: "2026-01", location: "Hollywood, FL", venue: "Seminole Hard Rock Hotel & Casino", size: "473", full: true },
   { slug: "the-sales-summit", name: "The Sales Summit", client: "Jeremy Miner", when: "2026-07", location: "Irving, TX", venue: "Irving Convention Center at Las Colinas", size: "700", full: true },
   { slug: "hell-yes-live", name: "Hell Yes Live 2026", client: "Becca Pike", when: "2026-07", location: "Lexington, KY", venue: "The Manchester Hotel", size: "99", full: true },
-  { slug: "limitless-live", name: "Limitless Live", client: "Gil Valerio", when: "2026", location: null, venue: null, size: null, full: false },
+  { slug: "limitless-agency-live", name: "Limitless Agency Live 2026", client: "Gill Valerio and Dave Pancham", when: "2026-06", location: "Las Vegas, NV", venue: "Durango Casino & Resort", size: "153", full: true },
   { slug: "women-and-wealth", name: "Women and Wealth", client: "Shelby Sapp", when: "2026-07", location: "Fort Lauderdale, FL", venue: "Broward County Convention Center", size: "3,000", full: true },
   { slug: "closers-io-retreat", name: "Closers.io Retreat", client: "Cole Gordon", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "commas-air-traffic", name: "Commas Air Traffic", client: "Commas", when: "2026-09", location: "Las Vegas, NV", venue: "AREA15", size: "400", full: true },
   { slug: "bad-takeover-2026", name: "Bad Takeover 2026", client: "Eddie Maalouf", when: "2026-09", location: "Las Vegas, NV", venue: "AREA15", size: "1,000", full: true },
   { slug: "bad-after-dark", name: "Bad After Dark", client: "Eddie Maalouf", when: "2024-01", location: null, venue: null, size: null, full: true },
-  { slug: "agency-founders-dubai", name: "Agency Founders Dubai", client: "Eddie Maalouf", when: "2026", location: "Dubai, UAE", venue: null, size: null, full: false },
+  { slug: "agency-founders-dubai", name: "Agency Founders Dubai 2026", client: "Eddie Maalouf", when: "2026-02", location: "Dubai, UAE", venue: "Armani Hotel Dubai", size: "176", full: true },
   { slug: "maxxed-out-summit", name: "Maxxed Out Summit", client: "Max Willett", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "her-last-call", name: "Her Last Call", client: "Alexis Mai", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "pimcon-2025", name: "PimCon 2025", client: "Rankings.io", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "pimcon-2024", name: "PimCon 2024", client: "Rankings.io", when: "2024", location: null, venue: null, size: null, full: false },
   { slug: "the-black-course", name: "The Black Course", client: "Chase Hughes", when: "2023-06", location: null, venue: null, size: null, full: false },
-  { slug: "behavior-pilot", name: "Behavior Pilot", client: "Chase Hughes", when: "2023", location: null, venue: null, size: null, full: false },
+  { slug: "behavior-pilot", name: "Behavior Pilot", client: "Chase Hughes", when: "2022", location: null, venue: null, size: null, full: false },
   { slug: "chase-hughes-london", name: "HMS Belfast, London", client: "Chase Hughes", when: "2023-02", location: "London, UK", venue: "HMS Belfast", size: null, full: false },
   { slug: "sales-momentum-live", name: "Sales Momentum Live", client: "Aaron Platt", when: "2023", location: null, venue: null, size: null, full: false },
   { slug: "the-guardians-annual", name: "The Guardians Annual", client: "Thaddeus Gala", when: "2022-04", location: null, venue: null, size: null, full: false },
-  { slug: "e-p-i-c", name: "E.P.I.C", client: "Kaaba Luum", when: "2023", location: null, venue: null, size: null, full: false },
-  { slug: "powerhouse", name: "Powerhouse", client: "Los Silva", when: "2022", location: null, venue: null, size: null, full: false },
+  { slug: "e-p-i-c", name: "E.P.I.C", client: "Iconic Events", when: "2023", location: "Tulum, Mexico", venue: "Kaaba Luum", size: null, full: false },
+  { slug: "powerhouse", name: "Powerhouse", client: "Los Silva", when: "2023-03", location: "Denver, CO", venue: null, size: null, full: false },
   { slug: "founder-os", name: "Founder OS", client: "Matt Gray", when: "2023", location: null, venue: null, size: null, full: false },
   { slug: "the-ceo-lawyer-summit-2022", name: "The CEO Lawyer Summit 2022", client: "Ali Awad", when: "2022-12", location: null, venue: null, size: null, full: false },
   { slug: "ceo-lawyer-summit", name: "The CEO Lawyer Summit 2021", client: "Ali Awad", when: "2021-12", location: null, venue: null, size: null, full: false },
   { slug: "scaling-with-systems-live-2023", name: "Scaling With Systems LIVE 2023", client: "Ravi Abuvala", when: "2023", location: null, venue: null, size: null, full: false },
   { slug: "scaling-with-systems-live", name: "Scaling With Systems LIVE 2021", client: "Ravi Abuvala", when: "2021-04", location: null, venue: null, size: null, full: true },
   { slug: "egc-2022", name: "EGC 2022", client: "Austin Zelan", when: "2022", location: null, venue: null, size: null, full: false },
-  { slug: "dealcon-2025", name: "DealCon 2025", client: "Tom Shipley", when: "2025", location: null, venue: null, size: null, full: false },
   { slug: "viral-ecom-adz", name: "Viral Ecom Adz", client: "Noah Brewer", when: "2023-06", location: null, venue: null, size: null, full: false },
   // From the old klevr.events site (docs/case-studies/LEGACY-SITE-EXTRACT.md).
   { slug: "scaling-with-systems-live-2022", name: "Scaling With Systems LIVE 2022", client: "Ravi Abuvala", when: "2022", location: "Miami, FL", venue: "1111 Miami", size: null, full: false },
@@ -1875,6 +2128,7 @@ export function assertLanderSlugsResolve(work) {
    name, used on /gallery when the key matches no event in the index.
    See docs/case-studies/PHOTO-LIBRARY.md. */
 export const PHOTO_LIBRARY = {
+  "creatorhub-live": { folder: "creatorhub-live", count: 25 },
   "bad-after-dark": { folder: "bad-after-dark", count: 8 },
   "viral-ecom-adz": { folder: "viral-ecom-adz", count: 49 },
   "chase-hughes-london": { folder: "chase-hughes-london", count: 19 },

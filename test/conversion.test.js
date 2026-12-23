@@ -9,7 +9,7 @@ beforeEach(() => { window.dataLayer = undefined })
 
 test("a lead pushes both conversion events, once each", () => {
   countEnquiry()
-  assert.deepEqual(window.dataLayer.map((e) => e.event), ["enquiry_submitted", "generate_lead"])
+  assert.deepEqual(window.dataLayer.map((e) => e.event), ["enquiry_submitted", "generate_lead", "form_submit_success"])
 })
 
 test("the optional answers are not a second conversion", () => {

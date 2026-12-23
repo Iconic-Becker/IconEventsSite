@@ -439,7 +439,7 @@ function Gallery({ study }) {
               className="group relative aspect-[4/3] overflow-hidden bg-onyx"
               aria-label={`Open gallery image ${index + 1} of ${images.length}`}
             >
-              <img src={image.src} alt={image.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+              <img src={image.src} alt={image.alt} loading="lazy" style={image.position ? { objectPosition: image.position } : undefined} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
               <div className="absolute inset-0 bg-gradient-to-t from-onyx/55 via-transparent to-transparent" />
               <span className="absolute bottom-3 left-3 font-serif text-3xl font-semibold text-bone">{String(index + 1).padStart(2, "0")}</span>
             </button>

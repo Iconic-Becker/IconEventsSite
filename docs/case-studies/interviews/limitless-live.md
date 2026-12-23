@@ -44,6 +44,94 @@ badges or a plan unless it says otherwise.
 - Photos: about 2,800, for a gallery.
 - Some on site problems are in the debrief; not page material.
 
+## Rachel's research (2026-12-21)
+
+From all nine Limitless calls in Fathom (Mar 17 to Jun 23, 2026; Gil is
+spelled "Gill" there), the A31 Drive files, the event tracker and the
+#a31-limitless-iconic-becker channel. Publishable facts only: ticket
+prices, offer prices, sponsor dollars and ticket sales are left out on
+purpose (money), as are on site deals (client revenue).
+
+- Serial A31. Their second event, after one "last year in Tampa".
+- Brief (Mar 17): Gil framed it as retention, "if we could break even,
+  it's a huge retention play for us". A cost carried over from last
+  year's offer, which gave "two VIPs to each person". Gil, same call:
+  "we got our ROI on you already" (quote: permission needed).
+- Theme "Build a Sellable Agency", chosen May 13. Gil: "an agency that
+  doesn't require you"; Icon: the promise is going "from unsellable to
+  ... sellable". "Chaos to Limitless" was Icon's framing (Jun 8).
+- Hard: selling seats (target 200 to 300; 47 sold by Apr 21, 105 by May
+  26; Gil: "we're obviously falling short"); finding the Thursday
+  mastermind venue (Fontainebleau pending on Mar 31, a lounge or Durango
+  suite as backup); free VIP seats promised the year before.
+- Decisions on record: weekly check-ins (Dave at the debrief: "I'm gonna
+  miss our calls every week"); pitch coaching, from a value stack to a
+  problem and solution structure (May 13), cutting slides "down by like
+  70%" (Jun 8); scripts finished by May 26 and moved into the deck;
+  Encore AV deal reviewed by Icon's AV contact (Mar 17); sponsors kept
+  out of the slot after lunch, "that's going to be the slow spot" (May
+  26), so they come back next year. Why the Durango, the Fontainebleau
+  penthouse and the Wax Rabbit buyout: not in any source. Icon on the
+  Inner Circle ticket: "an entire exclusive day with Dave and Gill".
+- Nearly broke (debrief): an AV dry run straight after the Inner Circle
+  day, a 15 to 20 minute late start (Dave: rehearsals "need to be 48
+  hours before"); an unplanned Saturday night (a bus to the
+  Fontainebleau, no plan); the checkout QR code pointed at the wrong page
+  and was switched, with many card declines, fixed on Sunday (Dave: "I
+  don't think we lost any deals"). Which to frame as challenges
+  overcome: Icon's call.
+- Right for (closest on record): Dave said newer agency owners found some
+  content "too far advanced"; the ideal mix is about half existing
+  students, half outside attendees; Icon suggested 80 and 80.
+- Went right (debrief): "the room was packed" and "a lot more women in
+  the room than we did last year" (Mary); AV "Best Money Spent" (Mary);
+  about 30% of the audience female against about 5% at the first event
+  (Dave, estimate); "aesthetically, everything looked very, like,
+  amazing" (Dave); the only complaint was a cold room.
+- Steal This, Icon's own words (May 26): "if you know that you've sold
+  120 tickets, put a seating in the room for 110." Mary at the debrief:
+  the room was packed and they were adding tables and chairs.
+- Facts: the Thursday was the "Limitless Inner Circle Mastermind", the
+  main event "Limitless Agency Live"; no source calls it a conference.
+  Tracker: 153 tickets sold (GA 103, VIP 30, Inner Circle 20); attended
+  column empty; Dave guessed "180-ish" including staff. Dates: the
+  playbook says June 11 to 14, 2026 (Thursday Inner Circle, Friday and
+  Saturday event days, Sunday activities). Titles: not found. Cost saved:
+  none on record. 2027 Fort Lauderdale: discussed, not booked. Photos:
+  about 2,800 mentioned, no gallery or folder found. Gil's "from 300
+  slides to 24. I want to kiss you and kill you at the same time" is a
+  Slack message of Jun 9; no permission on record.
+
+## Icon's answers (2026-12-22)
+
+Verbatim:
+
+> 1. flop would have been hundreds of thousands of dollars in lost time
+> and money
+> 2. So we suggested having an Inner Circle Day because it's common for
+> all of our events to have an Inner Circle Day. We find that VIP events,
+> you know, if you're going to have like a VVIP tier, so if there's three
+> tiers in the event, you have GA, you have VIP, then you have VVIP. If
+> you do your VVIP, you're able to afford the event, you make it really
+> intimate, it gives you another element that you can sell to people, and
+> most of the time the clients usually like to afford the event.
+> 3. I would say that the biggest thing they learned is how to overcome
+> building an event the proper way with the right structure, with the
+> right attention to the through line, the presentation and the author.
+> 4. skip this
+> 5. yeah thats a good line Since some people won't show up,
+
+Read as: the stakes were hundreds of thousands in lost time and money
+(page wording to avoid a dollar figure: confirm); the Inner Circle Day is
+Iconic's standard VVIP tier, intimate, another thing to sell, and it helps
+the event pay for itself ("afford" read as "fund"); the challenge
+overcome is learning to build an event properly, with the right
+structure, through line, presentation and offer ("author" read as
+"offer": confirm); no Right for section; Steal This approved, with the
+reason that some people will not show up. The Durango, penthouse and Wax
+Rabbit whys were not answered. "we got our ROI on you already": the brain
+holds nothing on the Mar 17 call beyond Rachel's timestamp (01:59).
+
 ## Q1. What did they come to you with?
 
 ## Q2. What made this one hard?
@@ -102,3 +190,14 @@ No draft is possible from the brain. Placeholders only.
 - Aftermovie:
 - Testimonial video:
 - Photo folder / photographer / usage rights:
+
+## Gil's ROI quote, in context (Icon, 2026-12-22)
+
+> so we did our launch party last werek following the new strategy and
+> just like that we already sold a handful of VVIP tickets along with it
+> so we got out roi on you already from gil
+
+Gil's words (Mar 17 call, about 01:59), as Icon recalls them: a week after
+a launch party run on the new strategy, they had already sold a handful of
+top tier tickets, "so we got our ROI on you already". On the page as a
+paraphrase only; the quote itself waits for Gil's written OK.

@@ -1,5 +1,10 @@
 # M+ Premium Finance (client unknown, August 27 to 29, 2026)
 
+**Not to be listed on the site (Icon, 2026-12-22): "m+ masterclass will
+not be listed on our site". Do not build a page, add it to EVENT_INDEX or
+research it further. These notes are kept for the record only.**
+
+
 Slug: `m-plus-premium-finance` (not built). Not in EVENT_INDEX yet: it
 needs a row (client, 2026-08, location, venue). No venue, city, size
 confirmation or photos on file. No old site row.

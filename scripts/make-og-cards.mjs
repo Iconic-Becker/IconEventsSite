@@ -69,6 +69,20 @@ const CASE_CARDS = [
     eyebrow: "Iconic Events · Cameron England",
     title: "Scale or Sell.",
   },
+  {
+    out: "og/agency-founders-dubai.jpg",
+    img: "/images/gallery/agency-founders-dubai/01.webp",
+    pos: "50% 50%",
+    eyebrow: "Iconic Events · Eddie Maalouf",
+    title: "Agency Founders Dubai.",
+  },
+  {
+    out: "og/creatorhub-live.jpg",
+    img: "/images/gallery/creatorhub-live/26.webp",
+    pos: "50% 50%",
+    eyebrow: "Iconic Events",
+    title: "CreatorHub Live.",
+  },
 ]
 
 const casePage = (card) => `<!doctype html>

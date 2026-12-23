@@ -242,4 +242,7 @@ For context on what is already done, so it does not get re-raised.
 |---|---|
 | Scale or Sell | Photos, Cameron's testimonial (written) and his testimonial video, both with his written permission to publish. The testimonial replaces "Cam called it his best event ever". |
 | PMU World at Sea | A testimonial from Danny Tran, with his written permission, to add as a quote. |
+| The Inflection Club, Las Vegas 2026 | Photos, including the black tie dinner beside the Bellagio fountains (Icon to send). |
+| Agency Founders Dubai 2026 | Photos: the page has four from Icon (22 Dec 2026). Later, update them from Victor Moreira's full set in the M130 Drive folder and add a gallery. |
+| Limitless Agency Live 2026 | Photos (about 2,800 taken; no gallery or folder found), and Gill Valerio's written OK to quote "we got our ROI on you already" (said after top tier tickets sold a week from their launch party). Ask once every case study is done (Icon, 22 Dec 2026). |
 | Freedom Queen Live 2026 | The rest of the photos, and a full size original of the hero (the current one is 851px wide and soft on large screens). |

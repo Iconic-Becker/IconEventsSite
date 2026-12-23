@@ -43,8 +43,11 @@ const RECAP_GROUPS = [
 ]
 
 const CASE_STUDY_GROUP = [
+  ["inflection-club-2026", "The Inflection Club, Las Vegas 2026", "Decentralized Masters, Las Vegas", "Two private days for 67 members, from a 007 black tie dinner to a private table by the Bellagio fountains."],
   ["women-and-wealth", "Women and Wealth", "Shelby Sapp, Fort Lauderdale, FL", "Shelby's first event: 3,000 women, and three pink cars on the third floor."],
   ["scale-or-sell", "Scale or Sell", "Cameron England, Fort Lauderdale, FL", "Sold out a month early, with $14K saved on the venue and AV."],
+  ["limitless-agency-live", "Limitless Agency Live 2026", "Gill Valerio and Dave Pancham, Las Vegas", "A packed room of 153 agency owners, coached from the first call to the debrief."],
+  ["agency-founders-dubai", "Agency Founders Dubai 2026", "Eddie Maalouf, BAD Marketing, Dubai", "176 agency owners, five days in the Burj Khalifa."],
   ["the-sales-summit", "The Sales Summit", "Jeremy Miner, Irving, TX", "Produced 7th Level's largest event to date, with 700 attendees."],
   ["hell-yes-live", "Hell Yes Live 2026", "Becca Pike, Lexington, KY", "Sold 42 seats for next year within days."],
   ["net-rev-summit-2026", "Net Rev Summit 2026", "Ambro Dipilato, Marana, AZ", "At the Ritz-Carlton Dove Mountain, with a virtual ticket and livestream. $14.9K saved on the hotel."],
@@ -58,21 +61,18 @@ const CASE_STUDY_GROUP = [
 ]
 
 const MORE_EVENTS = [
-  ["Limitless Live", "Gil Valerio"],
-  ["Agency Founders Dubai", "Eddie Maalouf, Dubai, UAE"],
   ["Creator Hub Madrid", "Universal Music Group, Madrid, Spain"],
   ["Closers.io Retreat", "Cole Gordon"],
   ["Maxxed Out Summit", "Max Willett"],
   ["Her Last Call", "Alexis Mai"],
   ["PimCon 2025", "Rankings.io"],
-  ["DealCon 2025", "Tom Shipley"],
   ["PimCon 2024", "Rankings.io"],
   ["The Black Course", "Chase Hughes"],
   ["Viral Ecom Adz", "Noah Brewer"],
   ["HMS Belfast, London", "Chase Hughes, London, UK"],
-  ["Behavior Pilot", "Chase Hughes"],
+  ["Powerhouse", "Los Silva, Denver, CO"],
   ["Sales Momentum Live", "Aaron Platt"],
-  ["E.P.I.C", "Kaaba Luum"],
+  ["E.P.I.C", "Our own event, Kaaba Luum, Tulum, Mexico"],
   ["Founder OS", "Matt Gray"],
   ["Scaling With Systems LIVE 2023", "Ravi Abuvala"],
   ["The CEO Lawyer Summit 2022", "Ali Awad"],
@@ -81,9 +81,9 @@ const MORE_EVENTS = [
   ["Rise X", "Joel Kaplan and Sergio Tavarez, Costa Rica"],
   ["Bulletproof Financial Accelerator", "John Whiting, Orlando, FL"],
   ["Ace Interstellar", "Michael Sheridan, Mexico"],
-  ["Powerhouse", "Los Silva"],
   ["EGC 2022", "Austin Zelan"],
   ["Scaling With Systems LIVE 2022", "Ravi Abuvala, Miami, FL"],
+  ["Behavior Pilot", "Chase Hughes"],
   ["The CEO Lawyer Summit 2021", "Ali Awad"],
   ["Epic Growth Conference 2021", "Tyler Cerny and Austin Zelan, Las Vegas, NV"],
   ["Behavioral Selling", "Chase Hughes, Miami, FL"],
