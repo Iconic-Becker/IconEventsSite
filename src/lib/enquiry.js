@@ -30,6 +30,7 @@ const ACCESS_KEY =
 /* Shown in the error state so a visitor always has a way to reach us even
    when the endpoint is down. Same role account as the footer. */
 export { CONTACT_EMAIL as ENQUIRY_EMAIL } from "./contact.js"
+import { isEmail } from "./reply-to.js"
 
 export function isEnquiryConfigured() {
   return Boolean(ENDPOINT && (ACCESS_KEY || !ENDPOINT.includes("web3forms")))
@@ -107,33 +108,51 @@ async function post(payload) {
   return true
 }
 
-/* Resolves only when the enquiry has actually been accepted. Every other
-   path throws, so the caller can never show a success state for a
-   submission that went nowhere. */
-export async function sendEnquiry({ name, email, company, phone, eventName, event, date, venue, guests, budget, services, notes, heard }) {
-  const budgetLine = budget === "I don't know yet" ? "Budget not set" : budget
-  const flagged = flags(FREE_MAIL.test(email), SALES_PITCH.test(notes))
-  /* The subject carries the triage, so leads can be sorted from the inbox
-     list without opening one. */
+function contactFields(contact) {
+  const value = contact.trim()
+  return isEmail(value) ? { email: value, replyto: value } : { phone: value }
+}
+
+/* The lead, sent the moment a visitor taps Continue on the second question:
+   what the event is (if they said) and who to reply to. The screen promises
+   a person can reply even if they stop there, so this is the one that
+   matters. Anything they add afterwards follows in sendLeadDetails.
+
+   Resolves only when the endpoint has accepted it; every other path throws,
+   so the conversation never moves on for a lead that went nowhere. */
+export async function sendLead({ name, contact, event }) {
   const payload = {
     ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
-    subject: `${flagged ? "[Check] " : ""}${budgetLine} · ${guests} guests · ${date.trim()} · ${name}, ${company}`,
+    subject: `[Lead] ${event || "Event type not given"} · ${name.trim()}`,
     from_name: "Iconic Events website",
-    name,
-    email,
+    name: name.trim(),
+    ...contactFields(contact),
+    event_type: event || "Skipped",
+    what_next: "Reply to this lead now. If they answer the last two questions, their timing and a note follow in a second email.",
+    source: trafficSource(),
+    page: typeof window === "undefined" ? "" : window.location.href,
+    submitted: miamiTime(new Date()),
+  }
+
+  return post(payload)
+}
+
+/* The last two answers, when there are any: timing, and what people should
+   say when they walk out. Sent as a follow up to the lead above, with the
+   same name in the subject so the two sit together in the inbox. */
+export async function sendLeadDetails({ name, contact, event, timing, outcome, note }) {
+  const flagged = flags(false, SALES_PITCH.test(outcome))
+  const payload = {
+    ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
+    subject: `[Lead details] ${flagged ? "[Check] " : ""}${name.trim()} · ${timing || "Timing not given"}`,
+    from_name: "Iconic Events website",
+    name: name.trim(),
+    ...contactFields(contact),
     ...(flagged ? { flags: flagged } : {}),
-    replyto: email,
-    company,
-    phone: phone.trim() || "Not given",
-    event_name: eventName.trim() || "Not given",
-    event_type: event,
-    event_date: date.trim(),
-    venue: venue.trim() || "Not given",
-    guests,
-    budget,
-    services: services.length ? services.join(", ") : "Not specified",
-    project_details: notes.trim() || "Nothing added",
-    heard_about_us: heard || "Not given",
+    event_type: event || "Skipped",
+    timing: timing || "Skipped",
+    walk_out_saying: outcome.trim() || "Skipped",
+    their_note: note,
     source: trafficSource(),
     page: typeof window === "undefined" ? "" : window.location.href,
     submitted: miamiTime(new Date()),
@@ -172,7 +191,7 @@ export async function sendMessage({ name, email, message }) {
    speakers, software. Same inbox as a client enquiry, with a [Partner]
    subject so these sort away from briefs.
 
-   Same contract as sendEnquiry: it resolves only once the endpoint has
+   Same contract as sendLead: it resolves only once the endpoint has
    accepted, so a sign-up that went nowhere can never show a confirmation. */
 export async function sendPartner({ name, email, company, phone, website, coverage, categories, insured, notes }) {
   const payload = {

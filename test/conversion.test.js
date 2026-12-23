@@ -1,37 +1,27 @@
 import { test, beforeEach } from "node:test"
 import assert from "node:assert/strict"
 
-const store = new Map()
-globalThis.window = {
-  sessionStorage: {
-    getItem: (k) => (store.has(k) ? store.get(k) : null),
-    setItem: (k, v) => store.set(k, String(v)),
-    removeItem: (k) => store.delete(k),
-  },
-}
-const { markEnquirySent, claimEnquiryConversion } = await import("../src/lib/conversion.js")
+globalThis.window = {}
+const { countEnquiry, countEnquiryDetails } = await import("../src/lib/conversion.js")
+const { isEmail, isPhone, isReachable } = await import("../src/lib/reply-to.js")
 
-beforeEach(() => store.clear())
+beforeEach(() => { window.dataLayer = undefined })
 
-test("a sent enquiry counts once", () => {
-  markEnquirySent()
-  assert.equal(claimEnquiryConversion(), true)
-  assert.equal(claimEnquiryConversion(), false, "a refresh must not count again")
+test("a lead pushes both conversion events, once each", () => {
+  countEnquiry()
+  assert.deepEqual(window.dataLayer.map((e) => e.event), ["enquiry_submitted", "generate_lead"])
 })
 
-test("a visit with no send counts nothing", () => {
-  assert.equal(claimEnquiryConversion(), false)
+test("the optional answers are not a second conversion", () => {
+  countEnquiryDetails()
+  assert.deepEqual(window.dataLayer.map((e) => e.event), ["enquiry_details_added"])
 })
 
-test("a stale token counts nothing", () => {
-  markEnquirySent()
-  assert.equal(claimEnquiryConversion(Date.now() + 11 * 60 * 1000), false)
-})
-
-test("blocked storage counts nothing and does not throw", () => {
-  const saved = window.sessionStorage
-  window.sessionStorage = { getItem() { throw new Error("blocked") }, setItem() { throw new Error("blocked") }, removeItem() {} }
-  assert.doesNotThrow(() => markEnquirySent())
-  assert.equal(claimEnquiryConversion(), false)
-  window.sessionStorage = saved
+test("email or phone in one field", () => {
+  assert.equal(isEmail("a@b.co"), true)
+  assert.equal(isPhone("(305) 306-2001"), true)
+  assert.equal(isPhone("305"), false)
+  assert.equal(isPhone("a@b.co"), false)
+  assert.equal(isReachable("not an address"), false)
+  assert.equal(isReachable(" a@b.co "), true)
 })

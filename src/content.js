@@ -772,43 +772,9 @@ export const CTA = {
     { id: "c3", value: "0", label: V("pitch decks — just the conversation", "pitch decks — just the conversation") },
   ],
   form: {
-    /* The questions and their order follow Everlast's quote form (Iconic's
-       call, 26 Oct 2026): who you are, the event, its size and budget, the
-       services, the details, then how you found us. The single choices that
-       triage a lead (event type, guests, budget) are required and none is
-       pre-selected, so an answer in the inbox is always one the visitor
-       actually picked. Everything marked optional can be left blank. */
-    phoneLabel: "Phone",
-    eventNameLabel: "Event name",
-    eventNamePlaceholder: "A working title is fine",
-    eventLabel: "Event type",
-    events: [
-      "Client summit or conference",
-      "Launch",
-      "Retreat or mastermind",
-      "Customer or VIP event",
-      "Not sure yet",
-    ],
-    dateLabel: "Event date",
-    datePlaceholder: "Best estimate is fine",
-    venueLabel: "Venue",
-    venuePlaceholder: "Or the city, if not booked",
-    guestsLabel: "Estimated attendance",
-    guests: ["Under 50", "50 to 150", "150 to 500", "500+"],
-    budgetLabel: "Budget range",
-    budgets: ["Under $50k", "$50k to $150k", "$150k to $500k", "$500k+", "I don't know yet"],
-    // The six disciplines on /services, so the answer maps to how we scope.
-    servicesLabel: "Services needed",
-    services: ["Strategy", "Creative", "Production", "Content", "Operations", "Revenue", "Not sure yet"],
-    sourceLabel: "How did you hear about us?",
-    sources: ["Referral", "Instagram", "Google", "At one of our events", "Other"],
-    notesLabel: "Project details: scope, goals, anything else we should know",
-    notesPlaceholder: V(
-      "What the room has to achieve, where you need support, what is already in place.",
-      "What the room needs to do, where you need a hand, what's already sorted."
-    ),
-    submit: V("Start a conversation", "Book the call"),
-    sending: V("Sending…", "Locking it in…"),
+    /* The enquiry itself is Conversation.jsx: four questions, only the
+       second required (Iconic, Dec 2026). It replaced a fourteen field brief
+       whose options lived here. */
     reassurance: V(
       "We respond within 48 hours. If we are not the right fit, we will tell you on the first call.",
       "We respond within 48 hours. If we're not the right fit, we'll tell you on the first call."

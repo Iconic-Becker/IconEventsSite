@@ -26,7 +26,7 @@ which Iconic already pays for, rather than adding tools alongside it.
 |---|---|---|
 | A | **Enquiry form posts to GHL** | Today it goes to Web3Forms, which emails `contact@iconic.events` and nothing more. No contact record, no pipeline entry, no automated follow-up, and the qualifier answers are not stored anywhere searchable. `sendEnquiry` already posts JSON to a configurable endpoint, so this is a small change once there is a GHL form or webhook URL. Web3Forms then comes out entirely. |
 | B | **Booking calendar on `/nextsteps`** | Nobody can book a call on the site today. The calendar belongs after the qualifier, not before it, so only people who answered stage, timing and outcome ever see it. Needs the GHL calendar embed. |
-| C | **Conversion measurement** | Enquiries now land on `/thank-you` with a full page load, and `enquiry_submitted` and `generate_lead` fire there once per real send (17 Dec 2026). Bots and refreshes count nothing. A booking happens inside the GHL iframe, so a `call_booked` event may not reach the parent page; GHL's own reporting may have to cover it. Confirm when wiring. |
+| C | **Conversion measurement** | The enquiry is now a four step conversation (23 Dec 2026). `enquiry_submitted` and `generate_lead` fire the moment the lead is sent, at step 2; `enquiry_details_added` fires if they answer the optional last two. Finishing lands on `/thank-you`. Bots and failed sends count nothing. |
 
 ## Decisions
 
@@ -196,6 +196,8 @@ deployed.
 ## Recently shipped
 
 For context on what is already done, so it does not get re-raised.
+
+- The enquiry form is now a four step conversation (Iconic's design, 23 Dec 2026), on every page that carried the old brief: what the event is, who to reply to and where (the only required step: a name plus email or phone), when, and what people should say walking out, which assembles into a note. Continue at step 2 sends the lead (`[Lead]` subject) and counts the conversion; the last two answers follow as a `[Lead details]` email. Company, budget, attendance, venue, services and source are no longer asked. Corners stay sharp per the brand, so the mockup's rounded pills and cards are square here. Component: `src/components/Conversation.jsx`.
 
 - Ben Newman and Ali Awad taken off the site at Iconic's call (17 Dec 2026): the $1.8M Palms figure on `/about`, the hidden $1.8M receipt, their sample quotes and their headshots. Do not name, quote or credit figures to either. Their events still appear, unlinked, in the case studies event list.
 

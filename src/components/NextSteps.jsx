@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import { responsive } from "../lib/img.js"
 import { CASE_STUDIES, galleryPool } from "../case-studies.js"
-import { claimEnquiryConversion } from "../lib/conversion.js"
 import SiteFooter from "./SiteFooter.jsx"
 import { REVIEWS, VideoReviews } from "./ReviewsPage.jsx"
 
@@ -12,8 +11,8 @@ import { REVIEWS, VideoReviews } from "./ReviewsPage.jsx"
    Its job is to close the loop, then remind them who they just wrote to:
    the figures the homepage stands behind, clients in their own words, the
    work itself, and the room in photographs. Only approved quotes appear, the
-   same ones /reviews carries, so a new one shows here once it is approved. It is also where the
-   enquiry conversion is counted: see src/lib/conversion.js. */
+   same ones /reviews carries, so a new one shows here once it is approved. The enquiry conversion
+   is counted earlier, the moment the lead is sent: see src/lib/conversion.js. */
 export default function NextSteps() {
   // Only studies with a photo to show: a card with no cover reads as broken.
   const cover = (study) => study.media.hero ?? study.media.band ?? study.media.resultLeft
@@ -22,18 +21,6 @@ export default function NextSteps() {
   // span the work rather than one event. Covers used above are skipped.
   const used = new Set(studies.map((study) => cover(study).src))
   const frames = galleryPool().filter((frame) => !used.has(frame.src)).slice(0, 12)
-
-  /* The conversion. Only a visit that follows a confirmed send carries the
-     token, so a refresh, a bookmark or a bot counts nothing. Trigger on these
-     event names in GTM. generate_lead is GA4's own lead event, which the SEO
-     team's reporting expects; enquiry_submitted is kept so nothing already
-     wired to it has to change. */
-  useEffect(() => {
-    if (!claimEnquiryConversion()) return
-    window.dataLayer = window.dataLayer || []
-    window.dataLayer.push({ event: "enquiry_submitted" })
-    window.dataLayer.push({ event: "generate_lead" })
-  }, [])
 
   useEffect(() => {
     document.title = "Request confirmed · Iconic Events"

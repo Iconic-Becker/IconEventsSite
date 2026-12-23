@@ -17,11 +17,10 @@ const TITLE = "Get a Quote | Iconic Events"
 const DESCRIPTION =
   "Tell Iconic Events about the room you want to build. Event production, stage design and experience architecture for live in person events."
 
-/* What happens after the send. The form is long, so the left column answers
-   the question a visitor asks before filling one in: who reads this, and
-   when do I hear back. */
+/* What happens after the send: the question a visitor asks before starting
+   one: who reads this, and when do I hear back. */
 const STEPS = [
-  { n: "01", title: "You send the brief", note: "A few questions. Two minutes." },
+  { n: "01", title: "You answer four questions", note: "Only your name and an email or phone are required." },
   { n: "02", title: "A director reads it", note: "Not a form inbox. A person who builds these rooms." },
   { n: "03", title: "We write back inside 48 hours", note: "If we are not the right fit, we say so on the first call." },
 ]
