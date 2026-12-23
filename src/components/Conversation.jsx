@@ -110,6 +110,10 @@ function Photos({ shown, seen, sizes }) {
   )
 }
 
+/* On the page the line over the photograph is the headline, so the question
+   is set a clear step below it: two lines of display type side by side read
+   as two headlines (Iconic, Dec 2026). In the panel the question is the
+   only large type there is, and keeps its size. */
 function Question({ as: Tag = "h3", id, headingRef, text, big }) {
   return (
     <Tag
@@ -117,7 +121,7 @@ function Question({ as: Tag = "h3", id, headingRef, text, big }) {
       ref={headingRef}
       tabIndex={-1}
       aria-label={text}
-      className={`font-serif font-medium leading-[1.04] text-bone outline-none ${big ? "text-[2.5rem] sm:text-5xl xl:text-[3.4rem]" : "text-4xl @3xl:text-[2.75rem]"}`}
+      className={`font-serif font-medium text-bone outline-none ${big ? "text-[1.9rem] leading-[1.12] sm:text-[2.1rem] xl:text-[2.3rem]" : "text-4xl leading-[1.04] @3xl:text-[2.75rem]"}`}
     >
       <span aria-hidden="true">
         <Words text={text} />
@@ -141,7 +145,7 @@ function Options({ options, chosen, onPick, labelledBy, big }) {
               aria-pressed={on}
               onClick={() => onPick(option)}
               className={`group relative flex w-full items-center justify-between gap-4 bg-[linear-gradient(var(--color-brass),var(--color-brass))] bg-no-repeat pr-3 text-left font-serif transition-all duration-300 ease-out ${
-                big ? "min-h-[3.6rem] text-2xl xl:text-[1.7rem]" : "min-h-[3.25rem] text-xl @3xl:text-2xl"
+                big ? "min-h-[3.4rem] text-[1.35rem] xl:text-[1.45rem]" : "min-h-[3.25rem] text-xl @3xl:text-2xl"
               } ${
                 on
                   ? "bg-[length:100%_100%] pl-4 text-onyx"
@@ -232,7 +236,7 @@ function Pill({ children, disabled, type = "button", onClick }) {
    so the panel keeps its shape; on the page they follow the answer. */
 function Foot({ pin, children }) {
   return (
-    <div className={`step-row flex items-center justify-between gap-4 ${pin ? "mt-auto pt-8" : "pt-6"}`} style={{ "--i": 6 }}>
+    <div className={`step-row flex items-center justify-between gap-4 ${pin ? "mt-auto pt-8" : "pt-6"}`} style={{ "--i": 3 }}>
       {children}
     </div>
   )
@@ -469,7 +473,7 @@ export default function Conversation({ page = false, heading, footer }) {
               onChange={(e) => setOutcome(e.target.value)}
               maxLength={200}
               placeholder="“I finally know my next move.”"
-              className={`peer min-h-14 w-full border-b border-bone/25 bg-transparent font-serif italic text-brass placeholder-bone/35 outline-none focus-visible:outline-none! ${page ? "text-2xl xl:text-[1.7rem]" : "text-xl @3xl:text-2xl"}`}
+              className={`peer min-h-14 w-full border-b border-bone/25 bg-transparent font-serif italic text-brass placeholder-bone/35 outline-none focus-visible:outline-none! ${page ? "text-[1.35rem] xl:text-[1.45rem]" : "text-xl @3xl:text-2xl"}`}
             />
             <span
               aria-hidden="true"
@@ -531,7 +535,7 @@ export default function Conversation({ page = false, heading, footer }) {
 
         <div className="flex flex-col px-5 pb-8 pt-9 sm:px-6 lg:pb-9 lg:pl-16 lg:pr-[max(1.5rem,calc(50vw-34.5rem))] lg:pt-14 xl:pl-20">
           <div className="flex flex-1 flex-col lg:justify-center">
-            <div ref={bodyRef} className="flex scroll-mt-28 flex-col lg:min-h-[39rem]">
+            <div ref={bodyRef} className="flex scroll-mt-28 flex-col lg:min-h-[36rem]">
               {body}
             </div>
           </div>
