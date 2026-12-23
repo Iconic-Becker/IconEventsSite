@@ -1,58 +1,21 @@
 import { useEffect } from "react"
 import SiteFooter from "./SiteFooter.jsx"
 import SiteHeader from "./SiteHeader.jsx"
-import Cta from "./Cta.jsx"
+import Conversation from "./Conversation.jsx"
 import { CONTACT_EMAIL } from "../lib/contact.js"
 
-/* /get-a-quote: the enquiry form as a page in its own right: the pitch on
-   the left, the form on the right, one dark surface behind both. The brass
-   tab under the nav and every "Start a conversation" button land here.
+/* /get-a-quote: the page is the form. One line, "Tell us about the room you
+   want to build", set over the photograph, and the conversation beside it.
+   No pitch, no list of what happens next, no box (Iconic, Dec 2026). The
+   brass tab under the nav and every "Start a conversation" button land here.
    /contact is the short page for everything else.
 
-   It renders the same Cta component the homepage closes on, in its split
-   layout, so there is one form, one validation path and one submit. A second
-   copy of the form would drift from the first within a month. */
+   It is the same Conversation the homepage closes on, in its page layout, so
+   there is one form, one validation path and one submit. */
 
 const TITLE = "Get a Quote | Iconic Events"
 const DESCRIPTION =
   "Tell Iconic Events about the room you want to build. Event production, stage design and experience architecture for live in person events."
-
-/* What happens after the send: the question a visitor asks before starting
-   one: who reads this, and when do I hear back. */
-const STEPS = [
-  { n: "01", title: "You answer four questions", note: "Only your name and an email or phone are required." },
-  { n: "02", title: "A director reads it", note: "Not a form inbox. A person who builds these rooms." },
-  { n: "03", title: "We write back inside 48 hours", note: "If we are not the right fit, we say so on the first call." },
-]
-
-function Aside() {
-  return (
-    <div className="mt-12 max-w-md lg:mt-10">
-      <ol className="border-t border-bone/15">
-        {STEPS.map((step) => (
-          <li key={step.n} className="flex gap-5 border-b border-bone/15 py-5">
-            <span className="font-sans text-[11px] font-bold tracking-[0.18em] text-brass">{step.n}</span>
-            <span>
-              <span className="block font-sans text-sm font-bold uppercase tracking-[0.12em] text-bone/85">
-                {step.title}
-              </span>
-              <span className="mt-1.5 block font-sans text-sm leading-relaxed text-bone/50">{step.note}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-8 font-sans text-sm leading-relaxed text-bone/50">
-        Rather write to us directly?{" "}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="font-bold text-brass underline underline-offset-4 transition hover:text-bone"
-        >
-          {CONTACT_EMAIL}
-        </a>
-      </p>
-    </div>
-  )
-}
 
 export default function QuotePage() {
   useEffect(() => {
@@ -64,16 +27,20 @@ export default function QuotePage() {
   return (
     <main className="min-h-screen bg-onyx text-bone">
       <SiteHeader />
-      <Cta
-        split
-        eyebrow="Get a quote"
-        title={
+      <Conversation
+        page
+        heading={["Tell us about the room", "you want to build."]}
+        footer={
           <>
-            Tell us about the room{" "}
-            <span className="text-brass">you want to build.</span>
+            Rather write to us directly?{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-bold text-brass underline underline-offset-4 transition hover:text-bone"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </>
         }
-        aside={<Aside />}
       />
       <SiteFooter />
     </main>
