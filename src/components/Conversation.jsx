@@ -121,7 +121,7 @@ function Question({ as: Tag = "h3", id, headingRef, text, big }) {
       ref={headingRef}
       tabIndex={-1}
       aria-label={text}
-      className={`font-serif font-medium text-bone outline-none ${big ? "text-[1.9rem] leading-[1.12] sm:text-[2.1rem] xl:text-[2.3rem]" : "text-4xl leading-[1.04] @3xl:text-[2.75rem]"}`}
+      className={`font-serif font-medium text-bone outline-none focus-visible:outline-none! ${big ? "text-[1.9rem] leading-[1.12] sm:text-[2.1rem] xl:text-[2.3rem]" : "text-4xl leading-[1.04] @3xl:text-[2.75rem]"}`}
     >
       <span aria-hidden="true">
         <Words text={text} />
@@ -495,7 +495,7 @@ export default function Conversation({ page = false, heading, footer }) {
       {/* Only a bot sees this: people go on to /thank-you. */}
       {step === 4 && (
         <div role="status" className="step-in flex flex-1 flex-col justify-center">
-          <QTag ref={headingRef} tabIndex={-1} className="font-serif text-4xl font-medium outline-none sm:text-5xl">
+          <QTag ref={headingRef} tabIndex={-1} className="font-serif text-4xl font-medium outline-none focus-visible:outline-none! sm:text-5xl">
             Huzzah. We&rsquo;ve got it.
           </QTag>
           <p className="mt-4 font-sans text-base text-bone/65">A director will be in touch within 48 hours.</p>
