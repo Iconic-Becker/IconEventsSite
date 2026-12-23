@@ -77,11 +77,11 @@ const CASE_CARDS = [
     title: "Agency Founders Dubai.",
   },
   {
-    out: "og/creator-fest.jpg",
-    img: "/images/gallery/creator-fest/01.webp",
+    out: "og/creatorhub-live.jpg",
+    img: "/images/gallery/creatorhub-live/26.webp",
     pos: "50% 50%",
     eyebrow: "Iconic Events",
-    title: "Creator Fest.",
+    title: "CreatorHub Live.",
   },
 ]
 
