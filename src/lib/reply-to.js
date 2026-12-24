@@ -1,5 +1,6 @@
-/* The conversation takes "email or phone" in one field. Everything that is
-   not an email address is treated as a phone number. Kept apart from
+/* Who to reply to. The conversation asks for an email address and a phone
+   number in two separate fields (Iconic, Dec 2026); one of the two is
+   enough, and whatever is filled in has to be usable. Kept apart from
    enquiry.js so it can be tested without Vite. */
 
 export function isEmail(contact) {
@@ -13,4 +14,16 @@ export function isPhone(contact) {
 
 export function isReachable(contact) {
   return isEmail(contact) || isPhone(contact)
+}
+
+/* What is wrong with the two fields, or null when a person can be reached:
+   "missing" when both are empty, otherwise the first field that is filled
+   in but unusable. */
+export function contactProblem(email, phone) {
+  const e = email.trim()
+  const p = phone.trim()
+  if (!e && !p) return "missing"
+  if (e && !isEmail(e)) return "email"
+  if (p && !isPhone(p)) return "phone"
+  return null
 }

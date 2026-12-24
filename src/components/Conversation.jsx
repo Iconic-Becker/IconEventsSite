@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react"
 import { sendLead, sendLeadDetails, ENQUIRY_EMAIL } from "../lib/enquiry.js"
-import { isReachable } from "../lib/reply-to.js"
+import { contactProblem } from "../lib/reply-to.js"
+import { loadCaptcha, CAPTCHA_SITEKEY } from "../lib/captcha.js"
 import { countEnquiry, countEnquiryDetails, THANK_YOU_PATH } from "../lib/conversion.js"
 import { CONTACT_PHONE } from "../lib/contact.js"
 import { responsive } from "../lib/img.js"
@@ -11,9 +12,13 @@ import Icon from "./Icon.jsx"
    fourteen field brief.
 
    1. What the event is. One tap.
-   2. Who to reply to, and where: a name, plus an email or a phone number.
-      Continue sends the lead and counts the conversion, because the screen
-      promises a person will reply even if the visitor stops here.
+   2. Who to reply to, and where: a name, an email address and a phone
+      number, the last two in separate fields and one of them enough. Then
+      the human check (lib/captcha.js). Continue sends the lead and counts
+      the conversion, because the screen promises a person will reply even
+      if the visitor stops here. The check sits on this step and not the
+      last one because this is where the lead is sent: a check after it
+      would stop nothing.
    3. When. One tap.
    4. What people should say when they walk out.
 
@@ -188,6 +193,43 @@ function Field({ label, hint, hintId, order = 0, ...props }) {
   )
 }
 
+/* The human check: hCaptcha's own checkbox, in its dark dress. The box holds
+   its height before the widget arrives so nothing below it jumps. */
+function Captcha({ onToken, onFail }) {
+  const box = useRef(null)
+  useEffect(() => {
+    let id = null
+    let gone = false
+    loadCaptcha()
+      .then((hcaptcha) => {
+        if (gone || !box.current) return
+        id = hcaptcha.render(box.current, {
+          sitekey: CAPTCHA_SITEKEY,
+          theme: "dark",
+          callback: (token) => onToken(token),
+          "expired-callback": () => onToken(""),
+          "chalexpired-callback": () => onToken(""),
+          "error-callback": () => onFail(),
+        })
+      })
+      .catch(() => {
+        if (!gone) onFail()
+      })
+    return () => {
+      gone = true
+      onToken("")
+      if (id !== null) {
+        try {
+          window.hcaptcha.remove(id)
+        } catch {
+          /* already gone with the page */
+        }
+      }
+    }
+  }, [onToken, onFail])
+  return <div ref={box} className="min-h-[78px]" />
+}
+
 function Quiet({ onClick, children }) {
   return (
     <button
@@ -249,7 +291,13 @@ export default function Conversation({ page = false, heading, footer }) {
   const [leaving, setLeaving] = useState(false)
   const [event, setEvent] = useState(null)
   const [name, setName] = useState("")
-  const [contact, setContact] = useState("")
+  const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
+  const [captcha, setCaptcha] = useState("")
+  const [captchaDown, setCaptchaDown] = useState(false)
+  // Bumped to throw the used check away and draw a fresh one.
+  const [captchaRound, setCaptchaRound] = useState(0)
+  const captchaFailed = useRef(() => setCaptchaDown(true)).current
   const [timing, setTiming] = useState(null)
   const [outcome, setOutcome] = useState("")
   const [botcheck, setBotcheck] = useState("")
@@ -281,6 +329,8 @@ export default function Conversation({ page = false, heading, footer }) {
     moved.current = true
     setShown(next)
     setSeen((s) => Math.max(s, next))
+    // Fetch the human check while the question before it is still leaving.
+    if (next === 1) loadCaptcha().catch(() => {})
     setLeaving(true)
     setTimeout(() => {
       setStep(next)
@@ -299,12 +349,24 @@ export default function Conversation({ page = false, heading, footer }) {
   }
 
   const nameOk = name.trim().length > 0
-  const contactOk = isReachable(contact)
+  const contactIssue = contactProblem(email, phone)
+  const problem = !nameOk
+    ? "Your name, so we know who to ask for."
+    : contactIssue === "missing"
+      ? "An email address or a phone number, so we can reach you."
+      : contactIssue === "email"
+        ? "That email address does not look right."
+        : contactIssue === "phone"
+          ? "That phone number looks too short."
+          : !captcha && !captchaDown
+            ? "Tick the box above, so we know you are a person."
+            : null
 
   async function sendContact(e) {
     e.preventDefault()
     setTried(true)
-    if (!nameOk || !contactOk) return
+    // No lead leaves this page without a solved check.
+    if (problem || !captcha) return
     /* Bots: the hidden field is filled, or this came too fast. They carry on
        through the questions as a person would, but nothing is sent, nothing
        is counted, and they never reach /thank-you. */
@@ -315,13 +377,16 @@ export default function Conversation({ page = false, heading, footer }) {
     }
     setStatus("loading")
     try {
-      await sendLead({ name, contact, event: event?.label })
+      await sendLead({ name, email, phone, event: event?.label, captcha })
       countEnquiry()
       setStatus("idle")
       go(2)
     } catch (error) {
       console.error("Enquiry failed to send:", error)
       setStatus("error")
+      // A check can be spent only once; a second try needs a new one.
+      setCaptcha("")
+      setCaptchaRound((n) => n + 1)
     }
   }
 
@@ -335,7 +400,7 @@ export default function Conversation({ page = false, heading, footer }) {
       setStatus("loading")
       const note = noteParts(event, timing).map(([text]) => text).join("") + (said ? ` People should walk out saying "${said}"` : "")
       try {
-        await sendLeadDetails({ name, contact, event: event?.label, timing: timing?.label, outcome: said, note })
+        await sendLeadDetails({ name, email, phone, event: event?.label, timing: timing?.label, outcome: said, note })
         countEnquiryDetails()
       } catch (error) {
         // The lead itself is already in; only the extra answers are lost.
@@ -398,23 +463,46 @@ export default function Conversation({ page = false, heading, footer }) {
               required
               aria-invalid={tried && !nameOk}
             />
-            <Field
-              label="Email or phone"
-              order={1}
-              hint="Personal email is fine."
-              hintId="contact-hint"
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
-              autoComplete="email"
-              inputMode="email"
-              required
-              aria-invalid={tried && !contactOk}
-            />
+            {/* Two fields, never one: an address goes in the first, a number
+                in the second. Side by side on the page's desktop layout,
+                where there is the width; stacked everywhere else. */}
+            <div className={`grid gap-6 ${page ? "lg:grid-cols-2 lg:gap-5" : ""}`}>
+              <Field
+                label="Email"
+                order={1}
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                inputMode="email"
+                aria-invalid={tried && nameOk && (contactIssue === "missing" || contactIssue === "email")}
+              />
+              <Field
+                label="Phone"
+                order={1}
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                inputMode="tel"
+                aria-invalid={tried && nameOk && (contactIssue === "missing" || contactIssue === "phone")}
+              />
+            </div>
           </div>
-          {tried && (!nameOk || !contactOk) && (
-            <p role="alert" className="mt-4 font-sans text-sm text-[#e8897f]">
-              {!nameOk ? "Your name, so we know who to ask for." : "An email address or a phone number we can reach you on."}
-            </p>
+          <p className="step-row mt-3 font-sans text-xs text-bone/50" style={{ "--i": 1 }}>Either one is enough.</p>
+          <div className="step-row mt-6" style={{ "--i": 2 }}>
+            {captchaDown ? (
+              <p role="alert" className="border-l-2 border-[#e8897f] pl-4 font-sans text-sm leading-relaxed text-[#e8897f]">
+                The human check did not load, so this cannot send. Refresh the page, or call{" "}
+                <a href={`tel:${CONTACT_PHONE.tel}`} className="underline underline-offset-2">{CONTACT_PHONE.display}</a> or email{" "}
+                <a href={`mailto:${ENQUIRY_EMAIL}`} className="underline underline-offset-2">{ENQUIRY_EMAIL}</a>.
+              </p>
+            ) : (
+              <Captcha key={captchaRound} onToken={setCaptcha} onFail={captchaFailed} />
+            )}
+          </div>
+          {tried && problem && (
+            <p role="alert" className="mt-4 font-sans text-sm text-[#e8897f]">{problem}</p>
           )}
           {/* Honeypot. Hidden from people and screen readers; bots fill it. */}
           <input
@@ -427,12 +515,12 @@ export default function Conversation({ page = false, heading, footer }) {
             onChange={(e) => setBotcheck(e.target.checked ? "on" : "")}
             className="hidden"
           />
-          <div className="step-row mt-8" style={{ "--i": 2 }}>
-            <Pill type="submit" disabled={status === "loading"}>
+          <div className="step-row mt-6" style={{ "--i": 3 }}>
+            <Pill type="submit" disabled={status === "loading" || captchaDown}>
               {status === "loading" ? "Sending…" : "Continue"}
             </Pill>
             <p className="mt-4 font-sans text-xs leading-relaxed text-bone/50">
-              When you click Continue, we receive your name and contact, so a person can reply even if you stop here.{" "}
+              When you click Continue, we receive your name and contact details, so a person can reply even if you stop here.{" "}
               <a href="/privacy" className="text-bone/70 underline underline-offset-4 transition hover:text-bone">
                 Privacy Policy
               </a>
@@ -533,11 +621,11 @@ export default function Conversation({ page = false, heading, footer }) {
           </h1>
         </div>
 
-        <div className="flex flex-col px-5 pb-8 pt-9 sm:px-6 lg:pb-9 lg:pl-16 lg:pr-[max(1.5rem,calc(50vw-34.5rem))] lg:pt-14 xl:pl-20">
-          <div className="flex flex-1 flex-col lg:justify-center">
-            <div ref={bodyRef} className="flex scroll-mt-28 flex-col lg:min-h-[36rem]">
-              {body}
-            </div>
+        <div className="flex flex-col px-5 pb-8 pt-9 sm:px-6 lg:pb-9 lg:pl-16 lg:pr-[max(1.5rem,calc(50vw-34.5rem))] lg:pt-20 xl:pl-20">
+          {/* Top aligned, so the count and the question start at the same
+              height on every step however long the answer below them is. */}
+          <div ref={bodyRef} className="flex flex-1 scroll-mt-28 flex-col">
+            {body}
           </div>
           {footer && <p className="mt-10 border-t border-bone/10 pt-5 font-sans text-xs text-bone/50">{footer}</p>}
         </div>
