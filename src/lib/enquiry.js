@@ -108,9 +108,17 @@ async function post(payload) {
   return true
 }
 
-function contactFields(contact) {
-  const value = contact.trim()
-  return isEmail(value) ? { email: value, replyto: value } : { phone: value }
+/* Email and phone arrive from two separate fields and stay two separate
+   lines in the inbox, each one always present so a missing one is plain to
+   see. replyto is set only when there is an address to reply to. */
+function contactFields(email = "", phone = "") {
+  const e = email.trim()
+  const p = phone.trim()
+  return {
+    email: e || "Not given",
+    ...(isEmail(e) ? { replyto: e } : {}),
+    phone: p || "Not given",
+  }
 }
 
 /* The lead, sent the moment a visitor taps Continue on the second question:
@@ -120,14 +128,16 @@ function contactFields(contact) {
 
    Resolves only when the endpoint has accepted it; every other path throws,
    so the conversation never moves on for a lead that went nowhere. */
-export async function sendLead({ name, contact, event }) {
+export async function sendLead({ name, email, phone, event, captcha }) {
   const payload = {
     ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
     subject: `[Lead] ${event || "Event type not given"} · ${name.trim()}`,
     from_name: "Iconic Events website",
     name: name.trim(),
-    ...contactFields(contact),
+    ...contactFields(email, phone),
     event_type: event || "Skipped",
+    // The solved human check (lib/captcha.js), for Web3Forms to verify.
+    ...(captcha ? { "h-captcha-response": captcha } : {}),
     what_next: "Reply to this lead now. If they answer the last two questions, their timing and a note follow in a second email.",
     source: trafficSource(),
     page: typeof window === "undefined" ? "" : window.location.href,
@@ -140,14 +150,14 @@ export async function sendLead({ name, contact, event }) {
 /* The last two answers, when there are any: timing, and what people should
    say when they walk out. Sent as a follow up to the lead above, with the
    same name in the subject so the two sit together in the inbox. */
-export async function sendLeadDetails({ name, contact, event, timing, outcome, note }) {
+export async function sendLeadDetails({ name, email, phone, event, timing, outcome, note }) {
   const flagged = flags(false, SALES_PITCH.test(outcome))
   const payload = {
     ...(ACCESS_KEY ? { access_key: ACCESS_KEY } : {}),
     subject: `[Lead details] ${flagged ? "[Check] " : ""}${name.trim()} · ${timing || "Timing not given"}`,
     from_name: "Iconic Events website",
     name: name.trim(),
-    ...contactFields(contact),
+    ...contactFields(email, phone),
     ...(flagged ? { flags: flagged } : {}),
     event_type: event || "Skipped",
     timing: timing || "Skipped",

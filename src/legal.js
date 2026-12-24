@@ -4,11 +4,13 @@
    Drafted 2026-10-05 from what the site actually does, so it can be kept
    true. If any of these change, change the policy with them:
 
-   - Enquiry form (Cta.jsx, on /get-a-quote and the homepage): name, work email, company or website, phone,
-     event name, event type, event date, venue, guest count, budget range,
-     services needed, project details, how they heard about us, plus the
-     traffic source (utm_source or referring site). Delivered by Web3Forms to
+   - Enquiry form (Conversation.jsx, on /get-a-quote, the homepage and the
+     foot of other pages): name, email, phone, event type, timing, what
+     people should say when they walk out, plus the traffic source
+     (utm_source or referring site). Delivered by Web3Forms to
      contact@iconic.events.
+   - hCaptcha on the enquiry form (lib/captcha.js), loaded when a visitor
+     reaches the contact question. Covered under "Information we collect".
    - Message form (Contact.jsx): name, email, message, plus the traffic
      source. Same delivery.
    - Vendor form (Vendors.jsx): company, name, email, phone, website,
@@ -40,7 +42,8 @@ export const PRIVACY = {
   title: "Privacy Policy",
   description:
     "How Iconic Events collects, uses and protects personal information, including our use of cookies, the Meta Pixel and advertising tools.",
-  updated: UPDATED,
+  // Its own date: the hCaptcha paragraph was added after the terms were last touched.
+  updated: "December 24, 2026",
   intro: [
     "Iconic Events LLC (\"Iconic Events\", \"we\", \"us\") produces live events. This policy explains what personal information we collect when you visit iconic.events, contact us, respond to one of our ads or work with us, how we use it, who we share it with, and the choices you have.",
   ],
@@ -59,6 +62,13 @@ export const PRIVACY = {
           ],
         },
         "Information collected automatically. When you visit the site, we and our partners collect technical information through cookies, pixels and similar technologies. That can include your IP address, browser and device type, the pages you view, how you arrived (for example the ad or website that sent you), and actions you take, such as submitting a form.",
+        [
+          "Spam protection. Our enquiry form uses hCaptcha to tell people from automated software. When the check appears, hCaptcha collects technical information such as your IP address, browser and device details and how you interact with the check, and handles it under its own ",
+          { a: "privacy policy", href: "https://www.hcaptcha.com/privacy" },
+          " and ",
+          { a: "terms", href: "https://www.hcaptcha.com/terms" },
+          ".",
+        ],
         "Information from others. When you respond to one of our ads, the advertising platform (such as Meta) may share with us the information you submit in its lead form and reports about how our ads perform.",
       ],
     },
