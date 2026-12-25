@@ -559,6 +559,51 @@ describe("eod http", () => {
     assert.equal(blocked.body.error, MSG.rate)
   })
 
+  it("reports a weekday streak and still saves when that read fails", async () => {
+    const sheets = memorySheets()
+    const posted = await request({
+      method: "POST",
+      url: "/api/eod",
+      body: JSON.stringify({
+        p: "joanne",
+        k: "joanne-secret",
+        date: "2026-12-14",
+        tomorrow: "Send the run of show",
+        energy: 4,
+        items: [],
+      }),
+      fetchImpl: sheets.fetchImpl,
+    })
+    assert.equal(posted.status, 200)
+    assert.equal(posted.body.streak.current, 1)
+    assert.equal(posted.body.streak.best >= 1, true)
+    assert.equal(JSON.stringify(posted.body.streak).includes("claire"), false)
+
+    resetEodState()
+    const broken = memorySheets()
+    const fetchImpl = async (url, options) => {
+      const decoded = decodeURIComponent(String(url))
+      if (decoded.includes("'!A:B") || decoded.endsWith("!A:B")) throw new Error("streak read failed")
+      return broken.fetchImpl(url, options)
+    }
+    const saved = await request({
+      method: "POST",
+      url: "/api/eod",
+      body: JSON.stringify({
+        p: "hannah",
+        k: "hannah-secret",
+        date: "2026-12-14",
+        tomorrow: "Write the recap",
+        energy: 3,
+        items: [],
+      }),
+      fetchImpl,
+    })
+    assert.equal(saved.status, 200)
+    assert.equal(saved.body.ok, true)
+    assert.equal(saved.body.streak, undefined)
+  })
+
   it("refuses a body over 32 KB and a server that is not configured", async () => {
     const sheets = memorySheets()
     const huge = await request({
